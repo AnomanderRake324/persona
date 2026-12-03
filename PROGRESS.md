@@ -16,4 +16,4 @@
 | P12 Research | PARTIAL | Cohort toolkit, opt-in/withdrawal and a reproducible archival exploratory analysis. Confirmatory ordinal invariance, external criteria, retest and adaptive validation need appropriate study data. |
 | P13 Security | PARTIAL | Threat model, automated regressions and clean dependency and Git secret scans. Remote infrastructure and distributed guardrails unverified. |
 | P14 Quality | PASSED | 34 pytest, two Vitest and six Playwright passes. Local scoring, API, SQL, concurrent workload, memory and browser benchmarks recorded. |
-| P15 Release | PARTIAL | Local fixed-form review candidate, source archive, scientific and technical documentation, Docker and CI configuration. End-to-end container and public deployment verification remain open. |
+| P15 Release | PARTIAL | Standalone Next.js and proxied API smoke passed. Release source and documentation delivered. Compose syntax passed. Container runtime and public deployment remain unverified. |

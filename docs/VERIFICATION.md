@@ -6,7 +6,7 @@ Date 2026-12-04. Local Windows x64 workstation, Intel N100, Node 24 and Python 3
 - Vitest passed two tests covering locale completeness and progress calculation. TypeScript strict checking, ESLint, Ruff lint and formatting, mypy, and the Next.js production build passed.
 - Playwright passed six Chromium tests across desktop and Pixel 7 emulation. The desktop assessment test answered all 120 items through browser controls. The mobile test seeded intermediate answers through the same API and exercised save, resume, finalization, and offline recovery. Both ran PDF/JSON downloads, theme and language changes, keyboard focus, and an account lifecycle. Targeted axe checks found zero WCAG 2.0/2.1 A/AA violations on the sampled home and detailed report views.
 - Both pages of the downloaded English PDF layout were rendered and visually checked with synthetic answers.
-- Compose configuration validation passed. Docker Desktop was stopped and container execution remains unverified. The Docker Desktop startup probe was blocked by host execution policy.
+- The standalone Next.js bundle served the landing page, CSS, and proxied FastAPI health route with HTTP 200. Compose configuration validation passed. Docker Desktop was stopped and container execution remains unverified. The Docker Desktop startup probe was blocked by host execution policy.
 
 ## Performance
 The backend benchmark used a local, in-process FastAPI TestClient and disposable PostgreSQL database. Database times include application overhead. Browser timings came from the production build on loopback with five fresh Chromium contexts per viewport and no throttling.
