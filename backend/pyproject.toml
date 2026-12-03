@@ -1,0 +1,26 @@
+[project]
+name = "persona-assessment"
+version = "0.1.0"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+ "fastapi>=0.115,<1", "pydantic>=2.11,<3", "sqlalchemy>=2.0,<2.1",
+ "alembic>=1.15,<2", "psycopg[binary]>=3.2,<4", "uvicorn>=0.34,<1",
+ "numpy>=2.2,<3", "scipy>=1.15,<2", "httpx>=0.28,<1", "argon2-cffi>=25,<26"
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "hypothesis>=6,<7", "ruff>=0.12,<1", "mypy>=1.16,<3", "pip-audit>=2.9,<3"]
+research = ["pandas>=2.3,<4", "scikit-learn>=1.7,<2", "statsmodels>=0.14,<1"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.pytest.ini_options]
+pythonpath = [".", ".."]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+check_untyped_defs = true
+ignore_missing_imports = true

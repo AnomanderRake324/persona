@@ -1,0 +1,17 @@
+.env
+.venv/
+node_modules/
+.next/
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+__pycache__/
+*.py[cod]
+*.db*
+*.tsbuildinfo
+playwright-report/
+test-results/
+research/runs/
+backend/research-private/
