@@ -1,0 +1,97 @@
+{
+  "source_sha256": "83dd55b0c885758404573f7543cfd05ed9e9e355e664dfe0a7f0e92f9538008d",
+  "sizes": [
+    2442,
+    806,
+    834
+  ],
+  "hierarchy": {
+    "independent_facets": {
+      "converged": true,
+      "parameters_excluding_means": 30,
+      "validation_nll_per_record": 42.485114993276895,
+      "held_out_nll_per_record": 42.584132588704236,
+      "runtime_seconds": 0.0010905000381171703
+    },
+    "independent_domains": {
+      "converged": true,
+      "parameters_excluding_means": 60,
+      "validation_nll_per_record": 39.186092771794925,
+      "held_out_nll_per_record": 39.14440246430656,
+      "runtime_seconds": 0.4895715001039207
+    },
+    "correlated_domains": {
+      "converged": true,
+      "parameters_excluding_means": 70,
+      "validation_nll_per_record": 38.80995402159428,
+      "held_out_nll_per_record": 38.78270064274932,
+      "runtime_seconds": 0.611251600086689
+    }
+  },
+  "profiles": {
+    "continuous_gaussian": {
+      "validation_log_likelihood": -4.644530070519293,
+      "held_out_log_likelihood": -4.655225045087083
+    },
+    "gmm": {
+      "candidate_validation": {
+        "1": -4.644530070519293,
+        "2": -4.604356234953671,
+        "3": -4.586565407134964,
+        "4": -4.586869470820481,
+        "5": -4.585511588723119,
+        "6": -4.5871159143709646
+      },
+      "selected_components": 5,
+      "converged": true,
+      "held_out_log_likelihood": -4.599225140831037,
+      "bootstrap_ari_quantiles": [
+        0.37612376604899606,
+        0.6266319840738652,
+        0.7812359568657585
+      ],
+      "ambiguous_share": 0.6103117505995204,
+      "runtime_seconds": 2.222356399986893
+    },
+    "latent_profile": {
+      "candidate_validation": {
+        "1": -4.644530070519293,
+        "2": -4.764547733211276,
+        "3": -4.707730716181683,
+        "4": -4.6804803702430275,
+        "5": -4.625940032491479,
+        "6": -4.61115964443247
+      },
+      "selected_components": 6,
+      "converged": true,
+      "held_out_log_likelihood": -4.638944186411462,
+      "bootstrap_ari_quantiles": [
+        0.38273655550280633,
+        0.47602285386831156,
+        0.7510573027984974
+      ],
+      "ambiguous_share": 0.5599520383693045,
+      "runtime_seconds": 0.8931205999106169
+    },
+    "ward": {
+      "candidate_validation_silhouette": {
+        "2": 0.23135782404533167,
+        "3": 0.17051539447147257,
+        "4": 0.1656791936138061,
+        "5": 0.15566620516082785,
+        "6": 0.12778432823056143
+      },
+      "selected_clusters": 2,
+      "held_out_silhouette": 0.24117307710248947,
+      "held_out_log_likelihood": null,
+      "bootstrap_ari_quantiles": [
+        0.4348978737041586,
+        0.5763684883753813,
+        0.7454088442289495
+      ],
+      "runtime_seconds": 4.932030899915844
+    }
+  },
+  "independent_cohort_replication": null,
+  "personal_assignment": "unclassified"
+}
