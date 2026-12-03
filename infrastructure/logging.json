@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "structured": {
+      "format": "%(message)s"
+    },
+    "standard": {
+      "format": "%(levelname)s %(message)s"
+    }
+  },
+  "handlers": {
+    "app": {
+      "class": "logging.StreamHandler",
+      "formatter": "structured",
+      "stream": "ext://sys.stdout"
+    },
+    "server": {
+      "class": "logging.StreamHandler",
+      "formatter": "standard",
+      "stream": "ext://sys.stderr"
+    }
+  },
+  "loggers": {
+    "persona.http": {
+      "level": "INFO",
+      "handlers": [
+        "app"
+      ],
+      "propagate": false
+    },
+    "uvicorn": {
+      "level": "INFO",
+      "handlers": [
+        "server"
+      ],
+      "propagate": false
+    }
+  }
+}

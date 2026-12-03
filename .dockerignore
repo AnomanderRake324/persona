@@ -1,0 +1,15 @@
+.git
+.env
+**/.venv
+**/node_modules
+**/.next
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+**/.hypothesis
+**/__pycache__
+**/*.db*
+**/test-results
+**/playwright-report
+research/runs
+backend/research-private

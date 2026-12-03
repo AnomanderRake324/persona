@@ -1,0 +1,8 @@
+{
+  "complete_records_in_prefix": 7843,
+  "adult_records_mapped": 6123,
+  "excluded_by_age": 1720,
+  "raw_prefix_sha256": "b01a76bce164bc6a98ef8a6891ddb478870b4b6e598223abd2bcf217694c4bab",
+  "mapping_sha256": "ccde71637f06d8429c1dfabcb427c843bacf98081d8f1c259ae5b88693b185f0",
+  "mapped_csv_sha256": "83dd55b0c885758404573f7543cfd05ed9e9e355e664dfe0a7f0e92f9538008d"
+}

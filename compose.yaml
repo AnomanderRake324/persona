@@ -1,0 +1,58 @@
+name: persona
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: persona
+      POSTGRES_USER: persona
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-persona-local-only}
+    volumes:
+      - persona_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U persona -d persona"]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    restart: unless-stopped
+  api:
+    build:
+      context: .
+      dockerfile: infrastructure/backend.Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://persona:${POSTGRES_PASSWORD:-persona-local-only}@postgres:5432/persona
+      PERSONA_ORIGIN: ${PERSONA_ORIGIN:-http://localhost:3000}
+      PERSONA_SECURE_COOKIE: ${PERSONA_SECURE_COOKIE:-false}
+      AI_INTERPRETATION_ENABLED: ${AI_INTERPRETATION_ENABLED:-false}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+      DEEPSEEK_CACHE_HIT_USD_PER_MTOK: ${DEEPSEEK_CACHE_HIT_USD_PER_MTOK:-}
+      DEEPSEEK_CACHE_MISS_USD_PER_MTOK: ${DEEPSEEK_CACHE_MISS_USD_PER_MTOK:-}
+      DEEPSEEK_OUTPUT_USD_PER_MTOK: ${DEEPSEEK_OUTPUT_USD_PER_MTOK:-}
+      PERSONA_RESEARCH_ENABLED: ${PERSONA_RESEARCH_ENABLED:-false}
+      PERSONA_RESEARCH_DATABASE_URL: ${PERSONA_RESEARCH_DATABASE_URL:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=3)"]
+      interval: 10s
+      timeout: 4s
+      retries: 10
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: infrastructure/web.Dockerfile
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  persona_pg:

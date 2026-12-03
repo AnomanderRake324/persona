@@ -1,4 +1,5 @@
 """Cohort-level reliability utilities for complete, pre-keyed matrices."""
+
 from collections.abc import Callable
 
 import numpy as np
@@ -25,8 +26,14 @@ def alpha(values: ArrayLike) -> float:
 def omega(loadings: ArrayLike, residual_variances: ArrayLike) -> float:
     """Omega total for a unit-variance congeneric factor with uncorrelated errors."""
     loads, errors = np.asarray(loadings, float), np.asarray(residual_variances, float)
-    if (loads.ndim != 1 or loads.size < 2 or loads.shape != errors.shape
-        or not np.isfinite(loads).all() or not np.isfinite(errors).all() or (errors < 0).any()):
+    if (
+        loads.ndim != 1
+        or loads.size < 2
+        or loads.shape != errors.shape
+        or not np.isfinite(loads).all()
+        or not np.isfinite(errors).all()
+        or (errors < 0).any()
+    ):
         raise ValueError("Expected fitted loadings and nonnegative residual variances")
     common = loads.sum() ** 2
     denominator = common + errors.sum()
@@ -47,7 +54,7 @@ def correlation(first: ArrayLike, second: ArrayLike) -> float:
 def corrected_item_total(values: ArrayLike) -> list[float | None]:
     x = matrix(values)
     total = x.sum(axis=1)
-    result = []
+    result: list[float | None] = []
     for item in x.T:
         try:
             result.append(correlation(item, total - item))
@@ -71,8 +78,12 @@ def test_retest(first: ArrayLike, second: ArrayLike) -> float:
 
 
 def bootstrap(
-    values: ArrayLike, statistic: Callable[[ArrayLike], float], *, seed: int,
-    draws: int = 1000, level: float = .95,
+    values: ArrayLike,
+    statistic: Callable[[ArrayLike], float],
+    *,
+    seed: int,
+    draws: int = 1000,
+    level: float = 0.95,
 ) -> dict[str, float | int]:
     x = matrix(values)
     if draws < 100 or not 0 < level < 1:
@@ -86,9 +97,16 @@ def bootstrap(
             continue
         if np.isfinite(estimate):
             estimates.append(estimate)
-    if len(estimates) < .9 * draws:
+    if len(estimates) < 0.9 * draws:
         raise ValueError("Too many undefined bootstrap estimates")
     tail = (1 - level) / 2
     low, high = np.quantile(estimates, (tail, 1 - tail))
-    return {"estimate": statistic(x), "low": float(low), "high": float(high),
-            "usable_draws": len(estimates), "draws": draws, "seed": seed, "level": level}
+    return {
+        "estimate": statistic(x),
+        "low": float(low),
+        "high": float(high),
+        "usable_draws": len(estimates),
+        "draws": draws,
+        "seed": seed,
+        "level": level,
+    }

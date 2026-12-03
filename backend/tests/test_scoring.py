@@ -1,10 +1,11 @@
 import json
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
-from hypothesis import given, settings, strategies as st
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from app.psychometrics.instrument import Instrument, registry
 from app.psychometrics.scoring import keyed, score
@@ -19,7 +20,9 @@ def test_extremes_and_midpoint(name, keyed_value, expected):
     entries = [(item.id, keyed(item, keyed_value)) for item in bank.items]
     result = score(bank, entries)
     assert result.complete and len(result.facets) == 30 and len(result.domains) == 5
-    assert all(s.normalized_scale_score == expected for s in (*result.facets.values(), *result.domains.values()))
+    assert all(
+        s.normalized_scale_score == expected for s in (*result.facets.values(), *result.domains.values())
+    )
     assert result.population_percentiles is None and result.measurement_uncertainty is None
 
 

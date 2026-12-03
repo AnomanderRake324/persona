@@ -1,0 +1,104 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+const origin = "http://localhost:3017";
+const base = "/api/v1";
+
+test("complete a saved assessment and export its report", async ({page,context},info)=>{
+  await page.goto("/");
+  await page.getByRole("link",{name:"Start assessment"}).click();
+  const card = page.getByRole("article").filter({has:page.getByRole("heading",{name:"IPIP-NEO-120",exact:true})});
+  await card.getByRole("link",{name:"View assessment"}).click();
+  await page.getByRole("button",{name:"Start assessment"}).click();
+  await expect(page.getByRole("heading",{name:"Worry about things."})).toBeVisible();
+  await page.getByRole("radio",{name:"Moderately accurate",exact:true}).check();
+  await page.getByRole("button",{name:"Save and continue"}).click();
+  await page.getByRole("link",{name:"Continue later"}).click();
+  await page.getByRole("link",{name:"Resume"}).click();
+  await expect(page.getByText("1 / 120 answered")).toBeVisible();
+  const id = new URL(page.url()).pathname.split("/").at(-1);
+  const recordPath=base+"/assessments/"+id;
+  if (info.project.name==="mobile") {
+    const state=await (await page.request.get(recordPath)).json();
+    const bank=await (await page.request.get(base+"/instruments/ipip-neo-120/1.0.0")).json();
+    const response=await page.request.put(recordPath+"/answers",{
+      headers:{Origin:origin},data:{revision:state.revision,answers:bank.items.slice(1,119).map((i:{id:string})=>({item_id:i.id,value:3}))},
+    });
+    expect(response.status()).toBe(200);
+    await page.reload();
+    await expect(page.getByText("119 / 120 answered")).toBeVisible();
+  }
+  const remaining = info.project.name==="desktop" ? 119 : 1;
+  for(let i=0;i<remaining;i++){
+    await page.getByRole("radio",{name:"Neither inaccurate nor accurate",exact:true}).check();
+    await page.getByRole("button",{name:"Save and continue"}).click();
+    await expect(page.getByText((info.project.name==="desktop" ? i+2 : 120)+" / 120 answered")).toBeVisible();
+  }
+  await page.getByRole("button",{name:"Submit assessment"}).click();
+  await expect(page.getByRole("heading",{name:"Your personality profile"})).toBeVisible();
+  await page.getByRole("link",{name:"View detailed report"}).click();
+  await expect(page.getByRole("heading",{name:"Facet breakdown"})).toBeVisible();
+  const jsonPromise=page.waitForEvent("download");
+  await page.getByRole("link",{name:"Export JSON"}).click();
+  expect((await jsonPromise).suggestedFilename()).toBe("persona-report.json");
+  const pdfPromise=page.waitForEvent("download");
+  await page.getByRole("link",{name:"Download PDF"}).click();
+  expect((await pdfPromise).suggestedFilename()).toBe("persona-report.pdf");
+  await expect(page.getByText("Percentiles, population norms", {exact:false})).toBeVisible();
+  if (info.project.name==="mobile") {
+    await context.setOffline(true);
+    await expect(page.getByText("You’re offline.",{exact:false})).toBeVisible();
+    await context.setOffline(false);
+  }
+  const results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("language, theme, keyboard focus, and responsive navigation",async({page},info)=>{
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link",{name:"Skip to content"})).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#content")).toBeFocused();
+  if(info.project.name==="mobile"){
+    await page.getByRole("button",{name:"Workspace"}).click();
+    await expect(page.getByRole("navigation",{name:"Workspace"})).toBeVisible();
+    await page.getByRole("button",{name:"Workspace"}).click();
+  }
+  await expect(page.getByRole("heading",{level:1})).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+
+  await page.getByRole("combobox",{name:"Interface language"}).selectOption("ru");
+  await expect(page.locator("html")).toHaveAttribute("lang","ru");
+  await expect(page.getByRole("heading",{name:"Узнайте больше о своей личности."})).toBeVisible();
+  await page.getByRole("combobox",{name:"Язык интерфейса"}).selectOption("kk");
+  await expect(page.locator("html")).toHaveAttribute("lang","kk");
+  await page.getByRole("button",{name:"Түс тақырыбын ауыстыру"}).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang","kk");
+  await expect(page.locator("html")).toHaveAttribute("data-theme","dark");
+  const results=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("create an account, sign back in, and erase private data",async({page},info)=>{
+  await page.goto("/profile");
+  await page.getByRole("button",{name:"Create account"}).click();
+  const username="review."+info.project.name;
+  const password="long test password for account flow";
+  await page.getByRole("textbox",{name:"Username"}).fill(username);
+  await page.getByLabel("Password",{exact:true}).fill(password);
+  await page.getByRole("button",{name:"Create account",exact:true}).click();
+  await expect(page.getByRole("heading",{name:username,exact:true})).toBeVisible();
+  await page.getByRole("button",{name:"Sign out"}).click();
+  await page.getByRole("textbox",{name:"Username"}).fill(username);
+  await page.getByLabel("Password",{exact:true}).fill(password);
+  await page.getByRole("button",{name:"Sign in",exact:true}).click();
+  await expect(page.getByRole("heading",{name:username,exact:true})).toBeVisible();
+  await page.goto("/privacy");
+  await page.getByRole("button",{name:"Delete private data"}).click();
+  await page.getByRole("button",{name:"Delete private data"}).click();
+  await expect(page.getByText("Private data deleted.")).toBeVisible();
+  await page.goto("/profile");
+  await expect(page.getByRole("heading",{name:"Sign in",exact:true})).toBeVisible();
+});

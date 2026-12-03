@@ -15,3 +15,8 @@ playwright-report/
 test-results/
 research/runs/
 backend/research-private/
+
+# External research source downloads
+IPIP120-prefix.dat
+IPIP-NEO-ItemKey.xls
+DAT120.doc

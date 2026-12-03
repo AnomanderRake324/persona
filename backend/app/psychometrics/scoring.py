@@ -1,4 +1,5 @@
 """Fixed-form IPIP scoring. No storage, network, normative data, or model calls."""
+
 from collections import defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
@@ -69,8 +70,13 @@ def score(bank: Instrument, pairs: Iterable[tuple[str, int]]) -> Result:
         facets[item.facet].append(item)
         domains[item.domain].append(item)
     return Result(
-        bank.instrument, bank.version, SCORING_VERSION, bank.missing_policy,
-        len(answers), len(bank.items), len(answers) == len(bank.items),
+        bank.instrument,
+        bank.version,
+        SCORING_VERSION,
+        bank.missing_policy,
+        len(answers),
+        len(bank.items),
+        len(answers) == len(bank.items),
         {name: scale(domains[name], answers) for name in DOMAINS},
         {name: scale(facets[name], answers) for name in sorted(facets)},
     )
