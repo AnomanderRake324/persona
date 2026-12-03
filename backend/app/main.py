@@ -17,6 +17,7 @@ from .config import Settings
 from .database import Answer, Assessment, Owner, connect, transactions, utcnow
 from .http_security import READ_METHODS, HttpSecurity
 from .psychometrics.instrument import Instrument, registry
+from .psychometrics.interpretation import build_interpretation
 from .psychometrics.quality import describe_quality
 from .psychometrics.scoring import keyed, score, validated_answers
 from .report_pdf import report_pdf
@@ -346,6 +347,10 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
             {"format": "persona-export-v1", "result": stored_result(record), "responses": answers},
             headers={"Content-Disposition": 'attachment; filename="persona-report.json"'},
         )
+
+    @router.get("/assessments/{id}/interpretation")
+    def interpretation(id: UUID, request: Request, db: Db) -> dict:
+        return build_interpretation(stored_result(own_assessment(db, request, id)))
 
     @router.get("/assessments/{id}/pdf", responses={200: {"content": {"application/pdf": {}}}})
     def pdf(id: UUID, request: Request, db: Db) -> Response:
