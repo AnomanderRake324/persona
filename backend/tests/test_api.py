@@ -6,11 +6,10 @@ from uuid import uuid4
 import pytest
 from alembic import command
 from alembic.config import Config
-from fastapi.testclient import TestClient
-from sqlalchemy import text
-
 from app.config import Settings
 from app.main import create_app
+from fastapi.testclient import TestClient
+from sqlalchemy import text
 
 ORIGIN = "http://localhost:3000"
 PREFIX = "/api/v1"

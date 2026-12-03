@@ -3,14 +3,13 @@ import secrets
 import pytest
 from alembic import command
 from alembic.config import Config
+from app.ai import Generation, Narrative, Usage
+from app.config import Settings
+from app.main import create_app
 from fastapi.testclient import TestClient
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from test_api import ORIGIN, PREFIX, ROOT, begin, finish, migrate
-
-from app.ai import Generation, Narrative, Usage
-from app.config import Settings
-from app.main import create_app
 
 
 def test_consent_and_optional_storage(tmp_path, monkeypatch):

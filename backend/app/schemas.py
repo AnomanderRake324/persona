@@ -1,4 +1,4 @@
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt
@@ -12,6 +12,7 @@ class CreateAssessment(Input):
     id: UUID
     instrument: str = Field(max_length=40)
     version: str = Field(max_length=20)
+    language: Literal["en", "ru", "kk"] = "en"
 
 
 class Submission(Input):
@@ -31,6 +32,8 @@ class Credentials(Input):
 
 
 class AssessmentSummary(BaseModel):
+    language: str = "en"
+    adaptation_sha256: str | None = None
     id: str
     instrument: str
     version: str
@@ -63,6 +66,8 @@ class Question(BaseModel):
 
 
 class Questions(InstrumentSummary):
+    adaptation_sha256: str | None = None
+    adaptation_status: str = "original"
     items: list[Question]
     response_scale: tuple[str, str, str, str, str]
     facets: dict[str, str]
@@ -99,6 +104,8 @@ class QualityResult(BaseModel):
 
 
 class AssessmentResult(BaseModel):
+    questionnaire_language: str = "en"
+    adaptation_sha256: str | None = None
     instrument: str
     instrument_version: str
     instrument_sha256: str

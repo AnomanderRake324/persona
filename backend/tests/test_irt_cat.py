@@ -2,6 +2,7 @@ from dataclasses import replace
 
 import numpy as np
 import pytest
+
 from research.cat import Policy, Session
 from research.irt import GRID, ItemParameters, curves, information, moments, posterior
 from research.simulation import synthetic_bank

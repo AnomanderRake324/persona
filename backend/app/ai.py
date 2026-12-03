@@ -5,7 +5,7 @@ import os
 import re
 from collections.abc import Mapping
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import ROUND_CEILING, Decimal, InvalidOperation
 from time import sleep
 from typing import Annotated, Literal, Protocol
 from urllib.parse import urlsplit
@@ -16,7 +16,7 @@ from pydantic import Field, StrictBool, StrictInt, StringConstraints, field_vali
 
 from .schemas import Input
 
-PROMPT_VERSION = "persona-guided-reflection-v1"
+PROMPT_VERSION = "persona-guided-reflection-v2"
 Intent = Literal["profile", "facet", "contrast", "reflection", "communication", "history"]
 Locale = Literal["en", "ru", "kk"]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=6, max_length=450)]
@@ -37,6 +37,14 @@ class AiRequest(Input):
     locale: Locale = "en"
     intent: Intent = "profile"
     previous_id: UUID | None = None
+    focus: list[Annotated[str, Field(pattern=CODE)]] = Field(default_factory=list, max_length=3)
+
+    @field_validator("focus")
+    @classmethod
+    def distinct_focus(cls, codes: list[str]) -> list[str]:
+        if len(codes) != len(set(codes)):
+            raise ValueError("Focus codes must be unique")
+        return codes
 
 
 class Observation(Input):
@@ -61,7 +69,11 @@ class Narrative(Input):
                 raise ValueError("Unknown evidence code")
         phrases = self.questions + [observation.text for observation in self.observations]
         for phrase in phrases:
-            if re.search(r"[\d<>\x00-\x1f]|https?://|\bwww\.", phrase, re.I):
+            if re.search(
+                r"[\d<>\x00-\x1f\u202a-\u202e\u2066-\u2069]|https?://|\bwww\.|\bsystem\s*:|ignore (?:previous|prior) instructions|\bdiagnosed with\b|\bemployability\b",
+                phrase,
+                re.I,
+            ):
                 raise ValueError("Narrative contains unsupported numeric or embedded content")
         return self
 
@@ -95,12 +107,13 @@ class ProviderError(RuntimeError):
     pass
 
 
-def scores_for(result: dict, intent: Intent) -> dict[str, float]:
+def scores_for(result: dict, intent: Intent, focus: list[str] | None = None) -> dict[str, float]:
     scores: dict[str, float] = {}
-    groups = ("domains", "facets") if intent in ("facet", "contrast") else ("domains",)
+    groups = ("domains", "facets") if focus or intent in ("facet", "contrast") else ("domains",)
     for group in groups:
         for code, scale in result[group].items():
-            scores[code] = round(scale["normalized_scale_score"], 1)
+            if not focus or code in focus:
+                scores[code] = round(scale["normalized_scale_score"], 1)
     return scores
 
 
@@ -155,6 +168,13 @@ class DeepSeek:
             prices=prices,
         )
 
+    def reservation_microusd(self) -> int:
+        if self.prices is None:
+            raise ProviderError("Live provider budgets require configured token prices")
+        hit, miss, output = self.prices
+        upper_bound = 2 * (8192 * max(hit, miss) + 900 * output)
+        return int(upper_bound.to_integral_value(rounding=ROUND_CEILING))
+
     def generate(
         self,
         *,
@@ -190,6 +210,8 @@ class DeepSeek:
                 {"role": "user", "content": json.dumps({"current": scores, "previous": previous})},
             ],
         }
+        if len(json.dumps(body, ensure_ascii=False).encode()) > 6500:
+            raise ProviderError("Provider evidence budget exceeded")
         with httpx.Client(
             timeout=httpx.Timeout(10, connect=3),
             trust_env=False,
@@ -227,6 +249,11 @@ class DeepSeek:
                     note = Narrative.model_validate_json(content).verify(set(scores))
                     raw_usage = payload["usage"]
                     usage = Usage.model_validate({field: raw_usage[field] for field in Usage.model_fields})
+                    if (
+                        usage.completion_tokens > 900
+                        or usage.prompt_cache_hit_tokens + usage.prompt_cache_miss_tokens > 8192
+                    ):
+                        raise ProviderError("Provider response exceeded token allowance")
                 except (IndexError, KeyError, TypeError, ValueError) as error:
                     raise ProviderError("Invalid provider response") from error
                 cost = None

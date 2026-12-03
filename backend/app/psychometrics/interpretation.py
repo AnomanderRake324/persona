@@ -1,4 +1,5 @@
 """Versioned reflection rules over finalized possible-range positions."""
+
 from dataclasses import dataclass
 
 VERSION = "persona-profile-v2"
@@ -54,44 +55,99 @@ class Rule:
 
 
 RULES = (
-    Rule("ideas-order", "O4", "C2", "Consider whether you like to explore ideas within a structured routine.",
-         "When does a plan make it easier to try something unfamiliar?"),
-    Rule("voice-company", "E3", "E2", "Consider whether speaking up and seeking company depend on different settings.",
-         "Where do you speak up comfortably, and where do you prefer to listen?"),
-    Rule("cooperation-voice", "A4", "E3", "Consider how direct expression and navigating disagreement can differ by relationship.",
-         "What helps you express a different view constructively?"),
-    Rule("goals-order", "C4", "C2", "Consider whether effort toward goals and a preference for order vary across tasks.",
-         "Which kinds of structure help when a task matters to you?"),
-    Rule("imagination-debate", "O1", "O5", "Consider whether imaginative activities and analytical discussion appeal in different ways.",
-         "When do you prefer imagining possibilities, and when do you prefer discussing ideas?"),
-    Rule("company-cheer", "E2", "E6", "Consider whether enjoyment depends on being with a group or on other features of a situation.",
-         "Which settings tend to feel enjoyable for you?"),
-    Rule("openness-extraversion", "O", "E", "Consider whether curiosity and social engagement come forward in different contexts.",
-         "When do you prefer exploring alone or in company?"),
-    Rule("worry-cooperation", "N1", "A4", "Consider whether the degree of worry and how you handle disagreement vary across settings.",
-         "What conditions make it easier to discuss a concern?"),
+    Rule(
+        "ideas-order",
+        "O4",
+        "C2",
+        "Consider whether you like to explore ideas within a structured routine.",
+        "When does a plan make it easier to try something unfamiliar?",
+    ),
+    Rule(
+        "voice-company",
+        "E3",
+        "E2",
+        "Consider whether speaking up and seeking company depend on different settings.",
+        "Where do you speak up comfortably, and where do you prefer to listen?",
+    ),
+    Rule(
+        "cooperation-voice",
+        "A4",
+        "E3",
+        "Consider how direct expression and navigating disagreement can differ by relationship.",
+        "What helps you express a different view constructively?",
+    ),
+    Rule(
+        "goals-order",
+        "C4",
+        "C2",
+        "Consider whether effort toward goals and a preference for order vary across tasks.",
+        "Which kinds of structure help when a task matters to you?",
+    ),
+    Rule(
+        "imagination-debate",
+        "O1",
+        "O5",
+        "Consider whether imaginative activities and analytical discussion appeal in different ways.",
+        "When do you prefer imagining possibilities, and when do you prefer discussing ideas?",
+    ),
+    Rule(
+        "company-cheer",
+        "E2",
+        "E6",
+        "Consider whether enjoyment depends on being with a group or on other features of a situation.",
+        "Which settings tend to feel enjoyable for you?",
+    ),
+    Rule(
+        "openness-extraversion",
+        "O",
+        "E",
+        "Consider whether curiosity and social engagement come forward in different contexts.",
+        "When do you prefer exploring alone or in company?",
+    ),
+    Rule(
+        "worry-cooperation",
+        "N1",
+        "A4",
+        "Consider whether the degree of worry and how you handle disagreement vary across settings.",
+        "What conditions make it easier to discuss a concern?",
+    ),
 )
 
 
 def build_interpretation(result: dict) -> dict:
-    values = {code: float(scale["normalized_scale_score"])
-              for group in ("domains", "facets") for code, scale in result[group].items()
-              if scale.get("normalized_scale_score") is not None}
-    order = sorted((key for key in DOMAINS if key in values), key=lambda key:(-values[key], key))
+    values = {
+        code: float(scale["normalized_scale_score"])
+        for group in ("domains", "facets")
+        for code, scale in result[group].items()
+        if scale.get("normalized_scale_score") is not None
+    }
+    order = sorted((key for key in DOMAINS if key in values), key=lambda key: (-values[key], key))
     ranks = sorted({values[key] for key in order}, reverse=True)
-    tier = {values[key] for key in order if values[key] in ranks[:2]} if len(ranks)>1 else set()
-    prominent = [{"code":key, "position":values[key]} for key in order if values[key] in tier]
+    tier = {values[key] for key in order if values[key] in ranks[:2]} if len(ranks) > 1 else set()
+    prominent = [{"code": key, "position": values[key]} for key in order if values[key] in tier]
     patterns = []
     for rule in RULES:
         if rule.first not in values or rule.second not in values:
             continue
         first, second = values[rule.first], values[rule.second]
-        if abs(first-second) < 25 or min(first,second)>45 or max(first,second)<55:
+        if abs(first - second) < 25 or min(first, second) > 45 or max(first, second) < 55:
             continue
-        patterns.append({"id":rule.id, "evidence":[{"code":rule.first,"position":first},
-                         {"code":rule.second,"position":second}], "reflection":rule.reflection,
-                         "question":rule.question})
-    return {"version":VERSION,"relative_profile":prominent,
-            "domains": {k:{"label":v[0],"definition":v[1]} for k,v in DOMAIN_DEFINITIONS.items()},
-            "facets": {k:{"label":v[0],"definition":v[1]} for k,v in FACETS.items()},
-            "patterns":patterns, "archetype":"unclassified"}
+        patterns.append(
+            {
+                "id": rule.id,
+                "evidence": [
+                    {"code": rule.first, "position": first},
+                    {"code": rule.second, "position": second},
+                ],
+                "reflection": rule.reflection,
+                "question": rule.question,
+            }
+        )
+    return {
+        "version": VERSION,
+        "relative_profile": prominent,
+        "domains": {k: {"label": v[0], "definition": v[1]} for k, v in DOMAIN_DEFINITIONS.items()},
+        "facets": {k: {"label": v[0], "definition": v[1]} for k, v in FACETS.items()},
+        "patterns": patterns,
+        "archetype": "unclassified",
+    }

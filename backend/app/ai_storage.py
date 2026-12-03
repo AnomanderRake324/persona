@@ -5,6 +5,7 @@ from sqlalchemy import JSON, ForeignKey, String, select
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from .ai import PROMPT_VERSION, AiRequest, Provider, ProviderError, scores_for
+from .ai_budget import reserve_budget
 from .database import Assessment, Base, new_id
 
 
@@ -49,14 +50,24 @@ def generate_narrative(
         or comparison.id == record.id
         or comparison.instrument != record.instrument
         or comparison.version != record.version
+        or comparison.language != record.language
+        or comparison.adaptation_sha256 != record.adaptation_sha256
         or comparison.instrument_sha256 != record.instrument_sha256
         or (comparison.finalized_at or "") > (record.finalized_at or "")
     ):
         raise HTTPException(
             422, "Historical reports must use an earlier result with the same instrument and version"
         )
-    scores = scores_for(record.result, body.intent)
-    previous = scores_for(comparison.result, body.intent) if comparison and comparison.result else None
+    scores = scores_for(record.result, body.intent, body.focus)
+    previous = (
+        scores_for(comparison.result, body.intent, body.focus) if comparison and comparison.result else None
+    )
+    quote = getattr(provider, "reservation_microusd", None)
+    try:
+        charge = quote() if quote else 0
+    except ProviderError as exc:
+        raise HTTPException(503, "Provider spending limits are unavailable") from exc
+    reserve_budget(db, record.owner_id, charge)
     job = reserve(db, record)
     generated = None
     try:
@@ -82,7 +93,17 @@ def generate_narrative(
     if generated is None:
         db.commit()
         raise HTTPException(503, "Interpretation is temporarily unavailable")
+    turns = list((active.payload or {}).get("turns", []))
+    turns.append(
+        {
+            "intent": body.intent,
+            "focus": body.focus,
+            "locale": body.locale,
+            **generated.narrative.model_dump(),
+        }
+    )
     active.payload = {
+        "turns": turns[-5:],
         **generated.narrative.model_dump(),
         "usage": generated.usage.model_dump(),
         "model": generated.model,

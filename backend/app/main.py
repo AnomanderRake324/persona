@@ -1,23 +1,28 @@
 from collections.abc import Iterator
 from dataclasses import asdict
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from sqlalchemy import func, select, update
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import delete as sql_delete
+from sqlalchemy import func, select, text, update
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .ai import AiRequest, DeepSeek, Provider
+from .ai_budget import BudgetUsage
 from .ai_storage import SavedNarrative, generate_narrative
 from .auth import HASHER, RateLimits, current_owner, issue, revoke, verify_password
 from .config import Settings
 from .database import Answer, Assessment, Owner, connect, transactions, utcnow
 from .http_security import READ_METHODS, HttpSecurity
+from .lab import Artifact, Domain, SimulationRequest, benchmarks, get_curves, run_simulation
+from .psychometrics.adaptations import adaptation_for
 from .psychometrics.instrument import Instrument, registry
 from .psychometrics.interpretation import build_interpretation
+from .psychometrics.profile_strings import Locale, translate_profile
 from .psychometrics.quality import describe_quality
 from .psychometrics.scoring import keyed, score, validated_answers
 from .report_pdf import report_pdf
@@ -67,6 +72,8 @@ def bank_for(record: Assessment) -> Instrument:
 def assessment_summary(record: Assessment, answered: int) -> AssessmentSummary:
     return AssessmentSummary(
         id=record.id,
+        language=record.language,
+        adaptation_sha256=record.adaptation_sha256,
         instrument=record.instrument,
         version=record.version,
         created_at=record.created_at,
@@ -87,6 +94,14 @@ def stored_result(record: Assessment) -> dict:
     return record.result
 
 
+def result_payload(record: Assessment) -> dict:
+    return {
+        **stored_result(record),
+        "questionnaire_language": record.language,
+        "adaptation_sha256": record.adaptation_sha256,
+    }
+
+
 def create_app(settings: Settings | None = None, provider: Provider | None = None) -> FastAPI:
     settings = settings or Settings.from_env()
     engine = connect(settings.database_url)
@@ -95,7 +110,7 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
     provider = (provider or DeepSeek.configured()) if settings.ai_enabled else None
     app = FastAPI(
         title="PERSONA",
-        version="0.1.0",
+        version="0.2.0",
         docs_url="/api/docs",
         redoc_url=None,
         openapi_url="/api/openapi.json",
@@ -145,19 +160,76 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
         db.scalar(select(1))
         return {"status": "ok", "instruments": len(registry())}
 
+    @router.get("/ready")
+    def ready(db: Db) -> dict:
+        try:
+            revisions = set(db.scalars(text("SELECT version_num FROM alembic_version")))
+        except SQLAlchemyError as exc:
+            raise HTTPException(503, "Database readiness check failed") from exc
+        if revisions != {"0005"} or len(registry()) == 0:
+            raise HTTPException(503, "Database migrations or instrument registry are incomplete")
+        return {"status": "ready"}
+
     @router.get("/instruments")
     def instruments() -> list[InstrumentSummary]:
         return [instrument_summary(bank) for bank, _ in registry().values()]
 
     @router.get("/instruments/{name}/{version}")
-    def questions(name: str, version: str) -> Questions:
-        bank, _ = instrument_or_404(name, version)
+    def questions(
+        name: str,
+        version: str,
+        language: Literal["en", "ru", "kk"] = "en",
+        pin: str | None = Query(None, pattern=r"^[a-f0-9]{64}$"),
+    ) -> Questions:
+        bank, digest = instrument_or_404(name, version)
+        fields = instrument_summary(bank).model_dump()
+        fields["language"] = language
+        words = {item.id: item.wording for item in bank.items}
+        overlay = None
+        actual = None
+        if language != "en":
+            overlay, actual = adaptation_for(bank, digest, language)
+            if pin and pin != actual:
+                raise HTTPException(409, "Pinned adaptation is unavailable")
+            words = overlay["items"]
         return Questions(
-            **instrument_summary(bank).model_dump(),
+            **fields,
             facets=bank.facets,
-            response_scale=bank.response_scale,
-            items=[Question(id=item.id, wording=item.wording) for item in bank.items],
+            response_scale=overlay["response_scale"] if overlay else bank.response_scale,
+            adaptation_sha256=actual,
+            adaptation_status=overlay["status"] if overlay else "original",
+            items=[Question(id=item.id, wording=words[item.id]) for item in bank.items],
         )
+
+    @router.get("/research/instruments/{name}/{version}")
+    def explore_instrument(name: str, version: str) -> dict:
+        bank, digest = instrument_or_404(name, version)
+        return {
+            "instrument": bank.model_dump(),
+            "sha256": digest,
+            "adaptations": [
+                adaptation_for(bank, digest, lang)[0]["adaptation_version"] for lang in ("ru", "kk")
+            ],
+            "calibration_status": "research artifacts only",
+        }
+
+    @router.get("/research/curves")
+    def research_curves(
+        kind: Artifact = "synthetic",
+        domain: Domain = "O",
+        item: str | None = Query(None, max_length=50),
+        response: int = Query(3, ge=1, le=5),
+    ) -> dict:
+        return get_curves(kind, domain, item, response)
+
+    @router.get("/research/benchmarks")
+    def research_benchmarks() -> dict:
+        return benchmarks()
+
+    @router.post("/research/simulate")
+    def research_simulate(body: SimulationRequest, request: Request) -> dict:
+        limits.check("lab-simulate", client_key(request), 10, 60)
+        return run_simulation(body)
 
     @router.get("/profile")
     def profile(request: Request, db: Db) -> AccountState:
@@ -224,6 +296,7 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
     def delete_profile(request: Request, response: Response, db: Db) -> None:
         owner = current_owner(db, request, settings, lock=True)
         if owner:
+            db.execute(sql_delete(BudgetUsage).where(BudgetUsage.bucket == owner.id))
             db.delete(owner)
             db.commit()
         response.delete_cookie(
@@ -233,7 +306,8 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
     @router.post("/assessments", status_code=201)
     def create(body: CreateAssessment, request: Request, db: Db) -> AssessmentSummary:
         owner = owner_required(db, request)
-        _, digest = instrument_or_404(body.instrument, body.version)
+        bank, digest = instrument_or_404(body.instrument, body.version)
+        adapted = adaptation_for(bank, digest, body.language)[1] if body.language != "en" else None
         limits.check("create", owner.id, 40, 60)
         record = db.get(Assessment, str(body.id))
         if record is None:
@@ -243,6 +317,8 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
                 instrument=body.instrument,
                 version=body.version,
                 instrument_sha256=digest,
+                language=body.language,
+                adaptation_sha256=adapted,
             )
             db.add(record)
             try:
@@ -252,7 +328,13 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
                 record = db.get(Assessment, str(body.id))
                 if record is None:
                     raise
-        if (record.owner_id, record.instrument, record.version) != (owner.id, body.instrument, body.version):
+        if (
+            record.owner_id,
+            record.instrument,
+            record.version,
+            record.language,
+            record.adaptation_sha256,
+        ) != (owner.id, body.instrument, body.version, body.language, adapted):
             raise HTTPException(409, "Assessment creation identifier unavailable")
         count = db.scalar(select(func.count()).select_from(Answer).where(Answer.assessment_id == record.id))
         return assessment_summary(record, count or 0)
@@ -313,7 +395,7 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
     def finalize(id: UUID, request: Request, db: Db) -> dict:
         record = own_assessment(db, request, id, lock=True)
         if record.result is not None:
-            return stored_result(record)
+            return result_payload(record)
         bank = bank_for(record)
         rows = answer_rows(db, record)
         values = {key: row.value for key, row in rows.items()}
@@ -333,30 +415,51 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
             "quality": describe_quality(bank, values, timings),
         }
         db.commit()
-        return stored_result(record)
+        return result_payload(record)
 
     @router.get("/assessments/{id}/result", response_model=AssessmentResult)
     def result(id: UUID, request: Request, db: Db) -> dict:
-        return stored_result(own_assessment(db, request, id))
+        return result_payload(own_assessment(db, request, id))
 
     @router.get("/assessments/{id}/export")
     def export(id: UUID, request: Request, db: Db) -> JSONResponse:
         record = own_assessment(db, request, id)
         answers = {key: row.value for key, row in sorted(answer_rows(db, record).items())}
         return JSONResponse(
-            {"format": "persona-export-v1", "result": stored_result(record), "responses": answers},
+            {
+                "format": "persona-export-v1",
+                "result": result_payload(record),
+                "responses": answers,
+                "questionnaire_language": record.language,
+                "adaptation_sha256": record.adaptation_sha256,
+            },
             headers={"Content-Disposition": 'attachment; filename="persona-report.json"'},
         )
 
     @router.get("/assessments/{id}/interpretation")
-    def interpretation(id: UUID, request: Request, db: Db) -> dict:
-        return build_interpretation(stored_result(own_assessment(db, request, id)))
+    def interpretation(id: UUID, request: Request, db: Db, locale: Locale = "en") -> dict:
+        return translate_profile(build_interpretation(stored_result(own_assessment(db, request, id))), locale)
 
     @router.get("/assessments/{id}/pdf", responses={200: {"content": {"application/pdf": {}}}})
-    def pdf(id: UUID, request: Request, db: Db) -> Response:
+    def pdf(
+        id: UUID,
+        request: Request,
+        db: Db,
+        locale: Locale = "en",
+        include_ai: bool = False,
+        avatar: str | None = Query(None, pattern=r"^[a-z-]{1,30}$"),
+    ) -> Response:
         record = own_assessment(db, request, id)
+        saved = db.get(SavedNarrative, record.id) if include_ai else None
         return Response(
-            report_pdf(bank_for(record), stored_result(record)),
+            report_pdf(
+                bank_for(record),
+                stored_result(record),
+                locale,
+                questionnaire=record.language,
+                narrative=saved.payload if saved else None,
+                avatar=avatar,
+            ),
             media_type="application/pdf",
             headers={"Content-Disposition": 'attachment; filename="persona-report.pdf"'},
         )
@@ -403,6 +506,8 @@ def create_app(settings: Settings | None = None, provider: Provider | None = Non
             raise HTTPException(403, "Research consent required")
         record = own_assessment(db, request, id)
         stored_result(record)
+        if record.language != "en":
+            raise HTTPException(422, "Draft adaptation data is excluded from research intake")
         limits.check("research-contribution", record.owner_id, 10, 3600)
         responses = {key: row.value for key, row in answer_rows(db, record).items()}
         with Session(research_engine) as research_db:

@@ -49,6 +49,8 @@ class Assessment(Base):
     instrument: Mapped[str] = mapped_column(String(40))
     version: Mapped[str] = mapped_column(String(20))
     instrument_sha256: Mapped[str] = mapped_column(String(64))
+    language: Mapped[str] = mapped_column(String(2), default="en", server_default="en")
+    adaptation_sha256: Mapped[str | None] = mapped_column(String(64))
     created_at: Mapped[str] = mapped_column(String(32), default=utcnow)
     finalized_at: Mapped[str | None] = mapped_column(String(32))
     revision: Mapped[int] = mapped_column(default=0)

@@ -1,7 +1,5 @@
 import numpy as np
 import pytest
-from scipy.stats import linregress
-
 from app.psychometrics.instrument import registry
 from app.psychometrics.quality import describe_quality
 from app.psychometrics.reliability import (
@@ -14,6 +12,7 @@ from app.psychometrics.reliability import (
 from app.psychometrics.reliability import (
     test_retest as retest,
 )
+from scipy.stats import linregress
 
 
 def test_response_patterns():

@@ -7,6 +7,7 @@ from sqlalchemy import delete, exists, select
 from sqlalchemy.engine import CursorResult
 from sqlalchemy.orm import Session
 
+from .ai_budget import BudgetUsage
 from .config import Settings
 from .database import LoginSession, Owner, connect, utcnow
 
@@ -33,6 +34,8 @@ def main() -> None:
             )
             if isinstance(result, CursorResult):
                 print(f"Expired guest workspaces removed: {result.rowcount}")
+        budget_cutoff = (datetime.now(UTC).date() - timedelta(days=1)).isoformat()
+        db.execute(delete(BudgetUsage).where(BudgetUsage.day < budget_cutoff))
         db.commit()
 
 

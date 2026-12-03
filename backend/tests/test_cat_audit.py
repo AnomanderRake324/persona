@@ -1,6 +1,7 @@
 import json
 
 import pytest
+
 from research.cat import Policy, Session
 from research.simulation import synthetic_bank
 

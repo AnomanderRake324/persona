@@ -1,10 +1,10 @@
 import numpy as np
 import pandas as pd
 import pytest
-from research.validation import efa, gaussian_cfa, ingest, invariance, item_dif
+from app.psychometrics.instrument import registry
 from scipy.special import expit
 
-from app.psychometrics.instrument import registry
+from research.validation import efa, gaussian_cfa, ingest, invariance, item_dif
 
 
 def test_ingestion_applies_key_before_cohort_analysis(tmp_path):

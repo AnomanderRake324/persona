@@ -11,6 +11,7 @@ class Settings:
     ai_enabled: bool = False
     research_enabled: bool = False
     research_database_url: str | None = None
+    environment: str = "development"
 
     def __post_init__(self) -> None:
         if self.research_enabled and not self.research_database_url:
@@ -27,6 +28,21 @@ class Settings:
             or url.fragment
         ):
             raise ValueError("PERSONA_ORIGIN must be exactly one HTTP(S) origin")
+        if self.environment not in {"development", "test", "production"}:
+            raise ValueError("Invalid PERSONA_ENV")
+        if self.environment == "production":
+            password = urlsplit(self.database_url).password
+            if (
+                url.scheme != "https"
+                or not self.secure_cookie
+                or not self.database_url.startswith("postgresql")
+                or not password
+                or len(password) < 20
+                or password.casefold().startswith(("persona-local", "changeme", "example"))
+            ):
+                raise ValueError(
+                    "Production requires HTTPS, secure cookies and a non-default PostgreSQL credential"
+                )
         if url.hostname not in ("localhost", "127.0.0.1", "::1") and (
             url.scheme != "https" or not self.secure_cookie or not self.database_url.startswith("postgresql")
         ):
@@ -45,4 +61,5 @@ class Settings:
             os.getenv("AI_INTERPRETATION_ENABLED", "").lower() == "true",
             os.getenv("PERSONA_RESEARCH_ENABLED", "").lower() == "true",
             os.getenv("PERSONA_RESEARCH_DATABASE_URL") or None,
+            os.getenv("PERSONA_ENV", "development"),
         )
