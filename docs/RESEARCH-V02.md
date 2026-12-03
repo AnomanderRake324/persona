@@ -13,3 +13,6 @@ Hierarchical modeling compares covariance structures on keyed facet means and re
 - [Author’s instrument workbook and printable forms](https://osf.io/ycvdk/)
 - [Published IPIP-NEO-120 key](https://www.ipip.ori.org/30FacetNEO-PI-RItems.htm)
 - [Samejima, graded response estimation](https://doi.org/10.1007/BF03372160)
+
+## Effects and limits
+A fitted domain gains useful population-level information under its model, even when residual dependence remains. Q3 indicates pairs that warrant follow-up. Gaussian facet models have an interpretable factor structure and comparable evaluation sets, with non-ordinal approximations and no derived facet IRT values. For archival replay, repeated seeds can reuse a held-out participant response vector. Seed bootstrap intervals describe sensitivity across computational replays. They do not supply sampling confidence intervals for a target population.
