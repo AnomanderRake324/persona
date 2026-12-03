@@ -1,18 +1,22 @@
 import { defineConfig, devices } from "@playwright/test";
+const webPort=process.env.PERSONA_E2E_WEB_PORT ?? "3017";
+const apiPort=process.env.PERSONA_E2E_API_PORT ?? "8017";
+const origin="http://localhost:"+webPort;
+const api="http://127.0.0.1:"+apiPort;
 export default defineConfig({
   testDir:"./tests/e2e",
   fullyParallel:false,
   workers:1,
-  timeout:120000,
+  timeout:180000,
   reporter:[["list"],["html",{open:"never"}]],
-  use:{baseURL:"http://localhost:3017",trace:"off",actionTimeout:10000},
+  use:{baseURL:origin,trace:"off",actionTimeout:10000},
   projects:[
     {name:"desktop",use:{...devices["Desktop Chrome"]}},
     {name:"mobile",use:{...devices["Pixel 7"]}},
   ],
   webServer:[
-    {command:"node ../../scripts/serve-e2e.mjs",url:"http://127.0.0.1:8017/api/v1/health",timeout:60000},
-    {command:"npm run build && npm run start -- --port 3017",url:"http://localhost:3017",timeout:90000,
-      env:{API_INTERNAL_URL:"http://127.0.0.1:8017",NEXT_TELEMETRY_DISABLED:"1"}},
+    {command:"node ../../scripts/serve-e2e.mjs",url:api+"/api/v1/health",timeout:60000},
+    {command:"npm run build && npm run start -- --port "+webPort,url:origin,timeout:90000,
+      env:{API_INTERNAL_URL:api,NEXT_TELEMETRY_DISABLED:"1"}},
   ],
 });

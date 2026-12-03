@@ -1,12 +1,12 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-const origin = "http://localhost:3017";
+const origin = "http://localhost:"+(process.env.PERSONA_E2E_WEB_PORT ?? "3017");
 const base = "/api/v1";
 
-test("complete a saved assessment and export its report", async ({page,context},info)=>{
+for (const size of [120, 300]) test("complete IPIP-NEO-" + size + " and export its report", async ({page,context},info)=>{
   await page.goto("/");
   await page.getByRole("link",{name:"Start assessment"}).click();
-  const card = page.getByRole("article").filter({has:page.getByRole("heading",{name:"IPIP-NEO-120",exact:true})});
+  const card = page.getByRole("article").filter({has:page.getByRole("heading",{name:"IPIP-NEO-"+size,exact:true})});
   await card.getByRole("link",{name:"View assessment"}).click();
   await page.getByRole("button",{name:"Start assessment"}).click();
   await expect(page.getByRole("heading",{name:"Worry about things."})).toBeVisible();
@@ -14,24 +14,24 @@ test("complete a saved assessment and export its report", async ({page,context},
   await page.getByRole("button",{name:"Save and continue"}).click();
   await page.getByRole("link",{name:"Continue later"}).click();
   await page.getByRole("link",{name:"Resume"}).click();
-  await expect(page.getByText("1 / 120 answered")).toBeVisible();
+  await expect(page.getByText("1 / "+size+" answered")).toBeVisible();
   const id = new URL(page.url()).pathname.split("/").at(-1);
   const recordPath=base+"/assessments/"+id;
   if (info.project.name==="mobile") {
     const state=await (await page.request.get(recordPath)).json();
-    const bank=await (await page.request.get(base+"/instruments/ipip-neo-120/1.0.0")).json();
+    const bank=await (await page.request.get(base+"/instruments/ipip-neo-"+size+"/1.0.0")).json();
     const response=await page.request.put(recordPath+"/answers",{
-      headers:{Origin:origin},data:{revision:state.revision,answers:bank.items.slice(1,119).map((i:{id:string})=>({item_id:i.id,value:3}))},
+      headers:{Origin:origin},data:{revision:state.revision,answers:bank.items.slice(1,size-1).map((i:{id:string})=>({item_id:i.id,value:3}))},
     });
     expect(response.status()).toBe(200);
     await page.reload();
-    await expect(page.getByText("119 / 120 answered")).toBeVisible();
+    await expect(page.getByText((size-1)+" / "+size+" answered")).toBeVisible();
   }
-  const remaining = info.project.name==="desktop" ? 119 : 1;
+  const remaining = info.project.name==="desktop" ? size-1 : 1;
   for(let i=0;i<remaining;i++){
     await page.getByRole("radio",{name:"Neither inaccurate nor accurate",exact:true}).check();
     await page.getByRole("button",{name:"Save and continue"}).click();
-    await expect(page.getByText((info.project.name==="desktop" ? i+2 : 120)+" / 120 answered")).toBeVisible();
+    await expect(page.getByText((info.project.name==="desktop" ? i+2 : size)+" / "+size+" answered")).toBeVisible();
   }
   await page.getByRole("button",{name:"Submit assessment"}).click();
   await expect(page.getByRole("heading",{name:"Your personality profile"})).toBeVisible();

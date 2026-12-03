@@ -1,0 +1,58 @@
+{
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "database": "postgresql",
+  "score_120": {
+    "n": 80,
+    "p50_ms": 0.274,
+    "p95_ms": 0.335,
+    "max_ms": 0.424
+  },
+  "api_reads": {
+    "health": {
+      "n": 80,
+      "p50_ms": 11.175,
+      "p95_ms": 16.772,
+      "max_ms": 19.114,
+      "statements_per_request": {
+        "SELECT": 1.0
+      }
+    },
+    "result": {
+      "n": 80,
+      "p50_ms": 18.559,
+      "p95_ms": 33.281,
+      "max_ms": 71.077,
+      "statements_per_request": {
+        "SELECT": 2.0
+      }
+    },
+    "history": {
+      "n": 80,
+      "p50_ms": 18.318,
+      "p95_ms": 25.847,
+      "max_ms": 41.232,
+      "statements_per_request": {
+        "SELECT": 2.0
+      }
+    }
+  },
+  "concurrent": {
+    "workers": 4,
+    "lifecycle_latency": {
+      "n": 15,
+      "p50_ms": 391.613,
+      "p95_ms": 514.82,
+      "max_ms": 529.372
+    },
+    "lifecycles_per_second": 9.093,
+    "statement_counts": {
+      "INSERT": 60,
+      "SELECT": 210,
+      "UPDATE": 30,
+      "DELETE": 15
+    }
+  },
+  "python_traced_peak_bytes": 558469,
+  "memory_lifecycles": 5
+}
