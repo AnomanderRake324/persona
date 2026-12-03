@@ -1,0 +1,1252 @@
+{
+  "facets": {
+    "A1": "Trust",
+    "A2": "Morality",
+    "A3": "Altruism",
+    "A4": "Cooperation",
+    "A5": "Modesty",
+    "A6": "Sympathy",
+    "C1": "Self-Efficacy",
+    "C2": "Orderliness",
+    "C3": "Dutifulness",
+    "C4": "Achievement-Striving",
+    "C5": "Self-Discipline",
+    "C6": "Cautiousness",
+    "E1": "Friendliness",
+    "E2": "Gregariousness",
+    "E3": "Assertiveness",
+    "E4": "Activity Level",
+    "E5": "Excitement-Seeking",
+    "E6": "Cheerfulness",
+    "N1": "Anxiety",
+    "N2": "Anger",
+    "N3": "Depression",
+    "N4": "Self-Consciousness",
+    "N5": "Immoderation",
+    "N6": "Vulnerability",
+    "O1": "Imagination",
+    "O2": "Artistic Interests",
+    "O3": "Emotionality",
+    "O4": "Adventurousness",
+    "O5": "Intellect",
+    "O6": "Liberalism"
+  },
+  "framework": "big-five",
+  "instrument": "ipip-neo-120",
+  "items": [
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N1",
+      "id": "neo120-N1-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Worry about things."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E1",
+      "id": "neo120-E1-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Make friends easily."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O1",
+      "id": "neo120-O1-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Have a vivid imagination."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "A",
+      "facet": "A1",
+      "id": "neo120-A1-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Trust others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C1",
+      "id": "neo120-C1-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Complete tasks successfully."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N2",
+      "id": "neo120-N2-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Get angry easily."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E2",
+      "id": "neo120-E2-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Love large parties."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O2",
+      "id": "neo120-O2-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Believe in the importance of art."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A2",
+      "id": "neo120-A2-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Use others for my own ends."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C2",
+      "id": "neo120-C2-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Like to tidy up."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N3",
+      "id": "neo120-N3-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Often feel blue."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E3",
+      "id": "neo120-E3-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Take charge."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O3",
+      "id": "neo120-O3-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Experience my emotions intensely."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "A",
+      "facet": "A3",
+      "id": "neo120-A3-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am concerned about others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C3",
+      "id": "neo120-C3-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Keep my promises."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N4",
+      "id": "neo120-N4-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Find it difficult to approach others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E4",
+      "id": "neo120-E4-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am always busy."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O4",
+      "id": "neo120-O4-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Prefer variety to routine."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A4",
+      "id": "neo120-A4-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Love a good fight."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C4",
+      "id": "neo120-C4-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Do more than what's expected of me."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N5",
+      "id": "neo120-N5-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Go on binges."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E5",
+      "id": "neo120-E5-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Love excitement."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O5",
+      "id": "neo120-O5-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Love to read challenging material."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A5",
+      "id": "neo120-A5-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Believe that I am better than others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C5",
+      "id": "neo120-C5-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am always prepared."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N6",
+      "id": "neo120-N6-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Panic easily."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E6",
+      "id": "neo120-E6-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Radiate joy."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O6",
+      "id": "neo120-O6-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Tend to vote for liberal political candidates."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "A",
+      "facet": "A6",
+      "id": "neo120-A6-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Sympathize with the homeless."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C6",
+      "id": "neo120-C6-01",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Jump into things without thinking."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N1",
+      "id": "neo120-N1-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Fear for the worst."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E1",
+      "id": "neo120-E1-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Feel comfortable around people."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O1",
+      "id": "neo120-O1-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Enjoy wild flights of fantasy."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "A",
+      "facet": "A1",
+      "id": "neo120-A1-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Believe that others have good intentions."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C1",
+      "id": "neo120-C1-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Excel in what I do."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N2",
+      "id": "neo120-N2-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Get irritated easily."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E2",
+      "id": "neo120-E2-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Talk to a lot of different people at parties."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O2",
+      "id": "neo120-O2-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "See beauty in things that others might not notice."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A2",
+      "id": "neo120-A2-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Cheat to get ahead."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C2",
+      "id": "neo120-C2-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Often forget to put things back in their proper place."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N3",
+      "id": "neo120-N3-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Dislike myself."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E3",
+      "id": "neo120-E3-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Try to lead others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O3",
+      "id": "neo120-O3-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Feel others' emotions."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "A",
+      "facet": "A3",
+      "id": "neo120-A3-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Love to help others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C3",
+      "id": "neo120-C3-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Tell the truth."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N4",
+      "id": "neo120-N4-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am afraid to draw attention to myself."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E4",
+      "id": "neo120-E4-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am always on the go."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O4",
+      "id": "neo120-O4-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Prefer to stick with things that I know."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A4",
+      "id": "neo120-A4-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Yell at people."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C4",
+      "id": "neo120-C4-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Work hard."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "N",
+      "facet": "N5",
+      "id": "neo120-N5-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Rarely overindulge."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E5",
+      "id": "neo120-E5-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Seek adventure."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O5",
+      "id": "neo120-O5-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Avoid philosophical discussions."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A5",
+      "id": "neo120-A5-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Think highly of myself."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C5",
+      "id": "neo120-C5-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Carry out my plans."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N6",
+      "id": "neo120-N6-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Become overwhelmed by events."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E6",
+      "id": "neo120-E6-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Have a lot of fun."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O6",
+      "id": "neo120-O6-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Believe that there is no absolute right and wrong."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "A",
+      "facet": "A6",
+      "id": "neo120-A6-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Feel sympathy for those who are worse off than myself."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C6",
+      "id": "neo120-C6-02",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Make rash decisions."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N1",
+      "id": "neo120-N1-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am afraid of many things."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "E",
+      "facet": "E1",
+      "id": "neo120-E1-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Avoid contacts with others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O1",
+      "id": "neo120-O1-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Love to daydream."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "A",
+      "facet": "A1",
+      "id": "neo120-A1-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Trust what people say."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C1",
+      "id": "neo120-C1-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Handle tasks smoothly."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N2",
+      "id": "neo120-N2-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Lose my temper."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "E",
+      "facet": "E2",
+      "id": "neo120-E2-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Prefer to be alone."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O2",
+      "id": "neo120-O2-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Do not like poetry."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A2",
+      "id": "neo120-A2-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Take advantage of others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C2",
+      "id": "neo120-C2-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Leave a mess in my room."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N3",
+      "id": "neo120-N3-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am often down in the dumps."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E3",
+      "id": "neo120-E3-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Take control of things."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O3",
+      "id": "neo120-O3-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Rarely notice my emotional reactions."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A3",
+      "id": "neo120-A3-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am indifferent to the feelings of others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C3",
+      "id": "neo120-C3-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Break rules."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N4",
+      "id": "neo120-N4-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Only feel comfortable with friends."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E4",
+      "id": "neo120-E4-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Do a lot in my spare time."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O4",
+      "id": "neo120-O4-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Dislike changes."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A4",
+      "id": "neo120-A4-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Insult people."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C4",
+      "id": "neo120-C4-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Put little time and effort into my work."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "N",
+      "facet": "N5",
+      "id": "neo120-N5-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Easily resist temptations."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E5",
+      "id": "neo120-E5-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Enjoy being reckless."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O5",
+      "id": "neo120-O5-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Have difficulty understanding abstract ideas."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A5",
+      "id": "neo120-A5-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Have a high opinion of myself."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C5",
+      "id": "neo120-C5-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Waste my time."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N6",
+      "id": "neo120-N6-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Feel that I'm unable to deal with things."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E6",
+      "id": "neo120-E6-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Love life."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O6",
+      "id": "neo120-O6-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Tend to vote for conservative political candidates."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A6",
+      "id": "neo120-A6-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am not interested in other people's problems."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C6",
+      "id": "neo120-C6-03",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Rush into things."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "N",
+      "facet": "N1",
+      "id": "neo120-N1-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Get stressed out easily."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "E",
+      "facet": "E1",
+      "id": "neo120-E1-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Keep others at a distance."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "O",
+      "facet": "O1",
+      "id": "neo120-O1-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Like to get lost in thought."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A1",
+      "id": "neo120-A1-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Distrust people."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "C",
+      "facet": "C1",
+      "id": "neo120-C1-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Know how to get things done."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "N",
+      "facet": "N2",
+      "id": "neo120-N2-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am not easily annoyed."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "E",
+      "facet": "E2",
+      "id": "neo120-E2-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Avoid crowds."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O2",
+      "id": "neo120-O2-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Do not enjoy going to art museums."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A2",
+      "id": "neo120-A2-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Obstruct others' plans."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C2",
+      "id": "neo120-C2-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Leave my belongings around."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "N",
+      "facet": "N3",
+      "id": "neo120-N3-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Feel comfortable with myself."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "E",
+      "facet": "E3",
+      "id": "neo120-E3-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Wait for others to lead the way."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O3",
+      "id": "neo120-O3-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Don't understand people who get emotional."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A3",
+      "id": "neo120-A3-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Take no time for others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C3",
+      "id": "neo120-C3-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Break my promises."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "N",
+      "facet": "N4",
+      "id": "neo120-N4-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am not bothered by difficult social situations."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "E",
+      "facet": "E4",
+      "id": "neo120-E4-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Like to take it easy."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O4",
+      "id": "neo120-O4-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am attached to conventional ways."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A4",
+      "id": "neo120-A4-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Get back at others."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C4",
+      "id": "neo120-C4-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Do just enough work to get by."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "N",
+      "facet": "N5",
+      "id": "neo120-N5-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am able to control my cravings."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E5",
+      "id": "neo120-E5-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Act wild and crazy."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O5",
+      "id": "neo120-O5-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Am not interested in theoretical discussions."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A5",
+      "id": "neo120-A5-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Boast about my virtues."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C5",
+      "id": "neo120-C5-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Have difficulty starting tasks."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "N",
+      "facet": "N6",
+      "id": "neo120-N6-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Remain calm under pressure."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": 1,
+      "domain": "E",
+      "facet": "E6",
+      "id": "neo120-E6-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Look at the bright side of life."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "O",
+      "facet": "O6",
+      "id": "neo120-O6-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Believe that we should be tough on crime."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "A",
+      "facet": "A6",
+      "id": "neo120-A6-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Try not to think about the needy."
+    },
+    {
+      "calibration_status": "unavailable",
+      "direction": -1,
+      "domain": "C",
+      "facet": "C6",
+      "id": "neo120-C6-04",
+      "language": "en",
+      "translation_status": "original",
+      "wording": "Act without thinking."
+    }
+  ],
+  "license": "public-domain",
+  "missing_policy": "complete-only-v1",
+  "name": "IPIP-NEO-120",
+  "order": "persona-domain-interleave-v1",
+  "response_scale": [
+    "Very inaccurate",
+    "Moderately inaccurate",
+    "Neither inaccurate nor accurate",
+    "Moderately accurate",
+    "Very accurate"
+  ],
+  "source": "https://www.ipip.ori.org/30FacetNEO-PI-RItems.htm",
+  "source_sha256": "a0e491cc737a1d3f0fbc864d64bbc7c283fa696c64c05dab5c639ced4fc14512",
+  "version": "1.0.0"
+}
