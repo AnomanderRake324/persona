@@ -20,6 +20,7 @@ services:
       dockerfile: infrastructure/backend.Dockerfile
     environment:
       DATABASE_URL: postgresql+psycopg://persona:${POSTGRES_PASSWORD:-persona-local-only}@postgres:5432/persona
+      PERSONA_ENV: ${PERSONA_ENV:-development}
       PERSONA_ORIGIN: ${PERSONA_ORIGIN:-http://localhost:3000}
       PERSONA_SECURE_COOKIE: ${PERSONA_SECURE_COOKIE:-false}
       AI_INTERPRETATION_ENABLED: ${AI_INTERPRETATION_ENABLED:-false}
@@ -29,16 +30,23 @@ services:
       DEEPSEEK_CACHE_HIT_USD_PER_MTOK: ${DEEPSEEK_CACHE_HIT_USD_PER_MTOK:-}
       DEEPSEEK_CACHE_MISS_USD_PER_MTOK: ${DEEPSEEK_CACHE_MISS_USD_PER_MTOK:-}
       DEEPSEEK_OUTPUT_USD_PER_MTOK: ${DEEPSEEK_OUTPUT_USD_PER_MTOK:-}
+      PERSONA_AI_DAILY_REQUESTS: ${PERSONA_AI_DAILY_REQUESTS:-100}
+      PERSONA_AI_DAILY_MICROUSD: ${PERSONA_AI_DAILY_MICROUSD:-2000000}
+      PERSONA_AI_OWNER_REQUESTS: ${PERSONA_AI_OWNER_REQUESTS:-5}
+      PERSONA_AI_OWNER_MICROUSD: ${PERSONA_AI_OWNER_MICROUSD:-150000}
       PERSONA_RESEARCH_ENABLED: ${PERSONA_RESEARCH_ENABLED:-false}
       PERSONA_RESEARCH_DATABASE_URL: ${PERSONA_RESEARCH_DATABASE_URL:-}
     depends_on:
       postgres:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health',timeout=3)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/ready',timeout=3)"]
       interval: 10s
       timeout: 4s
       retries: 10
+    read_only: true
+    init: true
+    tmpfs: ["/tmp"]
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
@@ -51,6 +59,14 @@ services:
     depends_on:
       api:
         condition: service_healthy
+    read_only: true
+    init: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/ready',{signal:AbortSignal.timeout(2500)}).then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 4s
+      retries: 8
+    tmpfs: ["/tmp", "/web/.next/cache:uid=1000,gid=1000"]
     cap_drop: ["ALL"]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped

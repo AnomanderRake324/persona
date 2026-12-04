@@ -25,6 +25,7 @@ jobs:
       - run: uv run ruff check app tests migrations research_migrations ../research ../scripts
       - run: uv run ruff format --check app tests migrations research_migrations ../research ../scripts
       - run: uv run mypy app
+      - run: uv run python ../scripts/prepare_assets.py --check
       - run: uv run pytest
         env:
           TEST_POSTGRES_URL: postgresql+psycopg://postgres:persona-ci@localhost:5432/persona

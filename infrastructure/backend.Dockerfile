@@ -9,6 +9,10 @@ COPY backend/alembic.ini backend/research-alembic.ini ./
 COPY backend/migrations migrations
 COPY backend/research_migrations research_migrations
 COPY datasets/original ../datasets/original
+COPY datasets/translated ../datasets/translated
+COPY research/results/v02 ../research/results/v02
+COPY apps/web/public/assets/characters/portraits ../apps/web/public/assets/characters/portraits
+ENV PYTHONPATH=/opt/persona
 COPY infrastructure/logging.json ../infrastructure/logging.json
 RUN useradd --uid 10001 --create-home persona
 USER 10001
