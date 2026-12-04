@@ -91,7 +91,7 @@ Gitleaks reported zero findings on local Git history. No live DeepSeek latency o
 
 ## Repository handoff verification
 
-The presentation branch preserves the engineering history at `9cb3f61` and GitHub’s original README commit. The application, instruments, calibration artifacts, and existing CI workflow are unchanged from the engineering baseline.
+The presentation branch preserves the engineering history at `9cb3f61` and GitHub’s original README commit. The application, instruments, and calibration artifacts are unchanged from the engineering baseline. The workflow quotes the PostgreSQL health command as one Docker option and checks TCP readiness.
 
 - A fresh local run passed 46 pytest cases, with the PostgreSQL integration case skipped because no test database was configured for this run. Ruff, formatting, mypy, ESLint, TypeScript checking, the production build, two Vitest tests, 12 Chromium Playwright tests, and Compose syntax passed. Earlier PostgreSQL integration and restore results are documented above.
 - The original banks, provisional overlays and 120 existing asset manifest entries were verified. Chromium captured the publication gallery on a disposable SQLite database with synthetic answers and AI disabled. All three pages of the generated English PDF were rendered and inspected. Its expected report and facet headings were present in extracted text.
