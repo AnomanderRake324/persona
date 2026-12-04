@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import {
   Activity, BookOpen, ChartNoAxesCombined, ClipboardList, FlaskConical, History, LayoutDashboard,
-  Moon, Shield, Sun, UserRound, ScanLine, Fingerprint, Menu,
+  Moon, Feather, Shield, Sun, UserRound, Fingerprint, Menu,
 } from "lucide-react";
 import { Locale, Key, Translate, translate } from "@/lib/locale";
 import type { Bank } from "@/lib/api";
@@ -12,17 +13,19 @@ import { AssessmentFlow, Introduction } from "./assessment";
 import { Reports } from "./report";
 import { Account, HistoryPage, Privacy } from "./settings";
 import { TraitRadar } from "./charts";
+import dynamic from "next/dynamic";
+const ResearchLab=dynamic(()=>import("./research-lab").then(module=>module.ResearchLab));
 
 const nav = [
-  { label: "workspace", links: [["overview","/",LayoutDashboard],["assessments","/assessments",ClipboardList],
+  { label: "workspace", links: [["overview","/workspace",LayoutDashboard],["assessments","/assessments",ClipboardList],
     ["history","/history",History]] },
-  { label: "research", links: [["methodology","/methodology",FlaskConical],["limitations","/limitations",BookOpen]] },
+  { label: "research", links: [["lab","/lab",FlaskConical],["methodology","/methodology",FlaskConical],["limitations","/limitations",BookOpen]] },
   { label: "settings", links: [["profile","/profile",UserRound],["privacy","/privacy",Shield]] },
 ] as const;
-const previewScores = {O:81,C:67,E:57,A:73,N:36};
+const previews=[{O:81,C:67,E:57,A:73,N:36},{O:54,C:82,E:64,A:42,N:64},{O:67,C:53,E:79,A:80,N:44}];
 
 function Brand() {
-  return <Link href="/" className="brand"><span className="brand-mark"><ScanLine size={19}/></span><span>PERSONA</span></Link>;
+  return <Link href="/" className="brand" aria-label="PERSONA"><span className="brand-mark"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M4 17 12 3l8 14-8 4z"/><path d="M12 3v18M4 17l8-3 8 3"/></svg></span><span>PERSONA</span></Link>;
 }
 function Instruments({t, landing}: {t:Translate; landing?:boolean}) {
   const data = useData<Bank[]>("/instruments");
@@ -40,7 +43,8 @@ function Instruments({t, landing}: {t:Translate; landing?:boolean}) {
       </article>)}</div> : <State t={t} error={data.error} retry={data.retry}/>}
   </section>;
 }
-function Home({t, locale}: {t:Translate; locale:Locale}) {
+function Home({t, locale, lightweight}: {t:Translate; locale:Locale; lightweight:boolean}) {
+  const [sample,setSample]=useState(0);
   return <div className="home">
     <section className="hero panel">
       <div className="hero-copy"><p className="kicker"><span></span>{t("scientific")}</p>
@@ -49,11 +53,15 @@ function Home({t, locale}: {t:Translate; locale:Locale}) {
           <Link className="button secondary" href="/methodology">{t("methodology")}</Link></div>
       </div>
       <div className="hero-visual">
-        <div className="chart-preview panel"><div className="chart-heading"><div><span className="chart-title">{t("preview")}</span>
-          <span className="chart-subtitle">{t("bigFive")}</span></div><span className="pill">{t("example")}</span></div>
-          <TraitRadar locale={locale} scores={previewScores} decorative/>
-          <div className="chart-footer"><i></i>{t("range")}</div></div>
+        {!lightweight && <Image className="hero-characters" src="/assets/illustrations/hero.webp" width={850} height={460} alt="" priority unoptimized/>}
       </div>
+    </section>
+    <section className="preview-section panel">
+      <div><h2>{t("preview")}</h2><p>{t("detailCopy")}</p><div className="actions">{previews.map((_,i)=><button type="button" key={i} onClick={()=>setSample(i)} aria-pressed={sample===i} className={"button "+(sample===i?"primary":"secondary")}>{t("example")} {i+1}</button>)}</div></div>
+      <div className="chart-preview panel"><div className="chart-heading"><div><span className="chart-title">{t("preview")}</span>
+          <span className="chart-subtitle">{t("bigFive")}</span></div><span className="pill">{t("example")}</span></div>
+          <TraitRadar locale={locale} scores={previews[sample]} decorative/>
+          <div className="chart-footer"><i></i>{t("range")}</div></div>
     </section>
     <div className="feature-grid">
       {([[ChartNoAxesCombined,"detailCard","detailCopy"],[Activity,"scienceCard","scienceCopy"],
@@ -80,11 +88,12 @@ function Research({view,t}: {view: string; t:Translate}) {
     </article></>;
 }
 
-export function Workspace({view,id,initialLocale,initialDark}: {
-  view:string; id?:string; initialLocale:Locale; initialDark:boolean;
+export function Workspace({view,id,initialLocale,initialDark,initialLightweight}: {
+  view:string; id?:string; initialLocale:Locale; initialDark:boolean; initialLightweight:boolean;
 }) {
   const [locale,setLocale] = useState(initialLocale);
   const [dark,setDark] = useState(initialDark);
+  const [lightweight,setLightweight]=useState(initialLightweight);
   const [online,setOnline] = useState(true);
   const [menu,setMenu] = useState(false);
   const t: Translate = key => translate(locale,key);
@@ -105,9 +114,9 @@ export function Workspace({view,id,initialLocale,initialDark}: {
   }
   const active = view === "home" ? "/" : ["intro","question","assessments"].includes(view) ? "/assessments" :
     ["report","results","history"].includes(view) ? "/history" : "/" + view;
-  const labels: Record<string,Key> = {"/":"overview","/assessments":"assessments","/history":"history",
-    "/methodology":"methodology","/limitations":"limitations","/profile":"profile","/privacy":"privacy"};
-  return <div className="shell">
+  const labels: Record<string,Key> = {"/":"overview","/workspace":"overview","/assessments":"assessments","/history":"history",
+    "/methodology":"methodology","/limitations":"limitations","/profile":"profile","/privacy":"privacy","/lab":"lab"};
+  return <div className={"shell "+(view==="home" ? "public-shell " : "")+(lightweight?"lightweight":"")}>
     <a className="skip" href="#content">{t("skip")}</a>
     <aside className={"sidebar " + (menu ? "menu-open" : "")}>
       <Brand/>
@@ -122,8 +131,8 @@ export function Workspace({view,id,initialLocale,initialDark}: {
     <div className="right">
       <header className="topbar"><button type="button" aria-label={t("workspace")} aria-expanded={menu}
         className="icon-button menu-toggle" onClick={()=>setMenu(!menu)}><Menu size={21}/></button>
-        <span className="crumb">{t(labels[active] ?? "overview")}</span>
-        <div className="top-actions">
+        {view==="home" && <div className="public-brand"><Brand/></div>}<span className="crumb">{t(view==="report" ? "reportTitle" : view==="results" ? "summary" : labels[active] ?? "overview")}</span>{view==="home" && <nav aria-label="Explore PERSONA" className="public-nav"><Link href="/assessments">{t("assessments")}</Link><Link href="/methodology">{t("methodology")}</Link><Link href="/workspace">{t("workspace")}</Link></nav>}
+        <div className="top-actions"><button className="icon-button lite-toggle" type="button" aria-label={t("lightweight")} aria-pressed={lightweight} onClick={()=>{setLightweight(!lightweight);document.cookie="persona_lite="+(lightweight?"0":"1")+"; Max-Age=31536000; Path=/; SameSite=Lax";}}><Feather size={17}/></button>
           <label className="sr-only" htmlFor="lang-select">{t("language")}</label>
           <select id="lang-select" value={locale} onChange={event=>changeLocale(event.target.value as Locale)}>
             <option value="en">English</option><option value="ru">Русский</option><option value="kk">Қазақша</option>
@@ -135,11 +144,13 @@ export function Workspace({view,id,initialLocale,initialDark}: {
       </header>
       <main id="content" className="content" tabIndex={-1}>
         {!online && <div className="issue" role="status">{t("connection")}</div>}
-        {view === "home" && <Home t={t} locale={locale}/>}
+        {view === "home" && <Home t={t} locale={locale} lightweight={lightweight}/>}
+        {view === "workspace" && <><div className="page-head"><h1>{t("workspace")}</h1></div><Instruments t={t}/></>}
+        {view === "lab" && <ResearchLab t={t}/>}
         {view === "assessments" && <Instruments t={t}/>}
         {view === "intro" && id && <Introduction key={id} name={id} t={t}/>}
         {view === "question" && id && <AssessmentFlow key={id} id={id} t={t} locale={locale} online={online}/>}
-        {(view === "results" || view === "report") && id && <Reports key={id} id={id} t={t} locale={locale} detailed={view==="report"}/>}
+        {(view === "results" || view === "report") && id && <Reports key={id} id={id} t={t} locale={locale} detailed={view==="report"} lightweight={lightweight}/>}
         {view === "history" && <HistoryPage t={t} locale={locale}/>}
         {view === "profile" && <Account t={t}/>}
         {view === "privacy" && <Privacy t={t}/>}

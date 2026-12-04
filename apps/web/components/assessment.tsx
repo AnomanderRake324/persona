@@ -17,21 +17,22 @@ export function Introduction({name,t}: {name:string;t:Translate}) {
   const [problem,setProblem] = useState<unknown>();
   const id = useRef<string | undefined>(undefined);
   const router = useRouter();
+  const [language,setLanguage]=useState<Locale>("en");
   async function begin() {
     if (!data) return;
     setBusy(true); setProblem(undefined);
     try {
       id.current ??= crypto.randomUUID();
       await api("/session","POST");
-      const result = await api<Summary>("/assessments","POST",{id:id.current,instrument:data.instrument,version:data.version});
+      const result = await api<Summary>("/assessments","POST",{id:id.current,instrument:data.instrument,version:data.version,language});
       router.push("/question/"+result.id);
     } catch (error) {setProblem(error);setBusy(false);}
   }
   if (!data) return <State t={t} error={error} retry={retry}/>;
   return <><div className="page-head"><p className="kicker">{t("assessments")}</p><h1>{data.name}</h1>
     <p>{data.total} {t("questions")} · {t("bigFive")}</p></div>
-    <article className="panel prose"><h2>{t("intro")}</h2><p>{t("instructions")}</p><p>{t("guestInfo")}</p>
-      <p className="pill"><Globe size={15}/> {t("englishItems")}</p>
+    <article className="panel prose"><h2>{t("intro")}</h2><p>{t("instructions")}</p><p>{t("guestInfo")}</p><p>{t("durationHint")} · {data.total === 120?"10–20":"25–45"} min</p>
+      <label className="check-row"><Globe size={15}/> {t("questionLanguage")} <select value={language} onChange={e=>{setLanguage(e.target.value as Locale);id.current=undefined;}}><option value="en">English</option><option value="ru">Русский</option><option value="kk">Қазақша</option></select></label>{language!=="en" && <p className="pill">{t("draftTranslation")}</p>}
       <p>{t("version")} {data.version} · <a href={data.source}>{t("source")}</a></p>
       <Issue t={t} error={problem}/>
       <div className="actions"><button className="button primary" disabled={busy} onClick={begin}>{busy?t("loading"):t("start")}</button>
@@ -40,7 +41,7 @@ export function Introduction({name,t}: {name:string;t:Translate}) {
 }
 export function AssessmentFlow({id,t,locale,online}: {id:string;t:Translate;locale:Locale;online:boolean}) {
   const loaded = useData<Assessment>(url(id));
-  const questions = useData<Questions>(loaded.data ? form(loaded.data) : null);
+  const questions = useData<Questions>(loaded.data ? form(loaded.data)+"?language="+(loaded.data.language ?? "en")+(loaded.data.adaptation_sha256 ? "&pin="+loaded.data.adaptation_sha256 : "") : null);
   if (!loaded.data) return <State t={t} error={loaded.error} retry={loaded.retry}/>;
   if (loaded.data.finalized_at) return <div className="panel state"><p>{t("completed")}</p>
     <Link className="button primary" href={"/results/"+id}>{t("report")}</Link></div>;
@@ -63,6 +64,7 @@ function Questionnaire({initial,bank,t,locale,online,reload}: {
   });
   const [busy,setBusy] = useState(false);
   const [problem,setProblem] = useState<unknown>();
+  const saving=useRef(false);
   const started = useRef(0);
   const mounted = useRef(false);
   const pending = useRef<{item_id:string;value:number;elapsed_ms:number}|null>(null);
@@ -80,22 +82,30 @@ function Questionnaire({initial,bank,t,locale,online,reload}: {
     pending.current = null;
     setIndex(next); setSelected(known[bank.items[next]?.id] ?? null); setProblem(undefined);
   }
-  async function next() {
-    if (selected === null || !item) return;
-    if (answers[item.id] === selected && !pending.current) {go(index+1);return;}
-    setBusy(true); setProblem(undefined);
+  async function save(value:number, advance:boolean) {
+    if(!item || !online || saving.current) return;
+    if (answers[item.id] === value && !pending.current) {
+      if(advance) go(index+1);
+      return;
+    }
+    saving.current=true;
+    setBusy(true);setProblem(undefined);
     try {
-      const old = pending.current;
-      const answer = old?.item_id === item.id && old.value === selected ? old : {
-        item_id:item.id,value:selected,elapsed_ms:elapsedSince(started.current),
+      const old=pending.current;
+      const answer=old?.item_id===item.id && old.value===value ? old : {
+        item_id:item.id,value,elapsed_ms:elapsedSince(started.current),
       };
-      pending.current = answer;
-      const saved = await api<Summary>(url(initial.id)+"/answers","PUT",{revision,answers:[answer]});
-      const updated = {...answers,[item.id]:selected};
-      setAnswers(updated); setRevision(saved.revision);
-      go(index+1,updated);
-    } catch (error) {setProblem(error);}
-    finally {setBusy(false);}
+      pending.current=answer;
+      const saved=await api<Summary>(url(initial.id)+"/answers","PUT",{revision,answers:[answer]});
+      const updated={...answers,[item.id]:value};
+      setAnswers(updated);setRevision(saved.revision);
+      pending.current=null;
+      if(advance) go(index+1,updated);
+    } catch(error){setProblem(error);}
+    finally {saving.current=false;setBusy(false);}
+  }
+  function next() {
+    if(selected!==null) void save(selected,true);
   }
   async function finalize() {
     setBusy(true); setProblem(undefined);
@@ -104,7 +114,7 @@ function Questionnaire({initial,bank,t,locale,online,reload}: {
       router.push("/results/"+initial.id);
     } catch (error) {setProblem(error);setBusy(false);}
   }
-  const optionLabels = locale === "en" ? bank.response_scale : options[locale];
+  const optionLabels = bank.language === "en" && locale !== "en" ? options[locale] : bank.response_scale;
   return <div className="assessment-page">
     <div className="section-head"><div><p className="kicker">{t("bigFive")}</p><h1>{bank.name}</h1></div>
       <Link className="button secondary" href="/history">{t("continueLater")}</Link></div>
@@ -112,7 +122,7 @@ function Questionnaire({initial,bank,t,locale,online,reload}: {
     <progress className="progress" value={count} max={bank.total} aria-label={t("answered")}/>
     <article className="panel question-panel">
       <p className="kicker">{review ? t("review") : t("question")+" "+(index+1)+" / "+bank.total}</p>
-      <h2 ref={heading} tabIndex={-1} lang={review ? locale : "en"}>{review ? t("review") : item.wording}</h2>
+      <h2 ref={heading} tabIndex={-1} lang={review ? locale : bank.language}>{review ? t("review") : item.wording}</h2>
       {review ? <>
         <p>{count === bank.total ? t("complete") : t("instructions")}</p>
         <p>{t("finalizeNote")}</p>
@@ -123,7 +133,7 @@ function Questionnaire({initial,bank,t,locale,online,reload}: {
       <fieldset disabled={busy} className="response-options">
         <legend className="sr-only">{t("question")+" "+(index+1)}</legend>
         {optionLabels.map((label,i)=><label className={selected===i+1 ? "checked" : ""} key={i}>
-          <input name="response" type="radio" value={i+1} checked={selected===i+1} onChange={()=>setSelected(i+1)}/>
+          <input name="response" type="radio" value={i+1} checked={selected===i+1} onChange={()=>{setSelected(i+1);void save(i+1,false);}}/>
           <span>{label}</span></label>)}
       </fieldset>}
       <Issue t={t} error={problem}/>

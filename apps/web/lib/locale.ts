@@ -1,6 +1,16 @@
 export type Locale = "en" | "ru" | "kk";
 const languages = { en: 0, ru: 1, kk: 2 } as const;
 export const messages = {
+  lightweight:["Lightweight mode","Облегчённый режим","Жеңіл режим"],
+  executiveProfile:["Executive profile","Краткий профиль","Бейіннің қысқаша шолуы"],
+  summaryUnclassified:["Your scores remain a continuous profile.","Профиль остаётся непрерывным.","Бейініңіз үздіксіз шкалалармен көрсетіледі."],
+  includePdfAi:["Include saved AI reflection in the PDF","Включить сохранённое пояснение ИИ в PDF","PDF есебіне сақталған ЖИ түсіндірмесін қосу"],
+  noPattern:["No predefined contrast was flagged.","Заданные сочетания не выделены.","Алдын ала анықталған айқын үйлесім табылмады."],
+  assistantFocus:["Focus on","Выбрать тему","Мынаған назар аудару"],
+  durationHint:["Estimated time at a typical pace","Примерное время в обычном темпе","Әдеттегі қарқынмен шамамен"],
+  lab: ["Research Lab","Лаборатория исследований","Зерттеу зертханасы"],
+  questionLanguage: ["Questionnaire language","Язык опросника","Сауалнама тілі"],
+  draftTranslation: ["Provisional wording · independent review pending","Черновой перевод · независимая проверка впереди","Алдын ала аударма · тәуелсіз сараптама күтілуде"],
   overview: ["Overview","Обзор","Шолу"],
   start: ["Start assessment","Начать оценку","Бағалауды бастау"],
   assessments: ["Assessments","Опросники","Сауалнамалар"],

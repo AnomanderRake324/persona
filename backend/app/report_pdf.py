@@ -194,7 +194,14 @@ def report_pdf(
             / f"{avatar}.webp"
         )
         if image.is_file():
-            story.append(Image(str(image), width=70, height=70, hAlign="LEFT"))
+            story = [
+                Table(
+                    [[story, Image(str(image), width=108, height=108)]],
+                    colWidths=[372, 124],
+                    style=[("VALIGN", (0, 0), (-1, -1), "MIDDLE")],
+                    hAlign="LEFT",
+                )
+            ]
     story.extend([paragraph(w[1], h2), paragraph(w[10]), paragraph(w[11])])
     high = profile["relative_profile"]
     if high:
@@ -238,14 +245,7 @@ def report_pdf(
         for note in narrative.get("observations", [])[:5]:
             story.append(paragraph(f"{note['text']} [{', '.join(note['evidence'])}]"))
         story.extend(paragraph(question, small) for question in narrative.get("questions", [])[:5])
-    story.append(paragraph(w[3], h2))
     for domain in DOMAINS:
-        story.extend(
-            [
-                paragraph(profile["domains"][domain]["label"], h3),
-                paragraph(profile["domains"][domain]["definition"], small),
-            ]
-        )
         data = [[paragraph(w[8], small), paragraph(w[9], small), paragraph("0–100", small)]]
         for code, scale in sorted(result["facets"].items()):
             if code.startswith(domain):
@@ -267,7 +267,16 @@ def report_pdf(
                 ]
             )
         )
-        story.append(table)
+        story.append(
+            KeepTogether(
+                [
+                    *([paragraph(w[3], h2)] if domain == DOMAINS[0] else []),
+                    paragraph(profile["domains"][domain]["label"], h3),
+                    paragraph(profile["domains"][domain]["definition"], small),
+                    table,
+                ]
+            )
+        )
     story.extend(
         [
             paragraph(w[6], h2),

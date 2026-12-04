@@ -5,11 +5,13 @@ const base = "/api/v1";
 
 for (const size of [120, 300]) test("complete IPIP-NEO-" + size + " and export its report", async ({page,context},info)=>{
   await page.goto("/");
+  await expect(page.locator(".hero-characters")).toHaveJSProperty("naturalWidth",850);
   await page.getByRole("link",{name:"Start assessment"}).click();
   const card = page.getByRole("article").filter({has:page.getByRole("heading",{name:"IPIP-NEO-"+size,exact:true})});
   await card.getByRole("link",{name:"View assessment"}).click();
   await page.getByRole("button",{name:"Start assessment"}).click();
   await expect(page.getByRole("heading",{name:"Worry about things."})).toBeVisible();
+  await expect(page.locator('img[src*="/assets/characters/"]')).toHaveCount(0);
   await page.getByRole("radio",{name:"Moderately accurate",exact:true}).check();
   await page.getByRole("button",{name:"Save and continue"}).click();
   await page.getByRole("link",{name:"Continue later"}).click();
@@ -40,6 +42,16 @@ for (const size of [120, 300]) test("complete IPIP-NEO-" + size + " and export i
   const jsonPromise=page.waitForEvent("download");
   await page.getByRole("link",{name:"Export JSON"}).click();
   expect((await jsonPromise).suggestedFilename()).toBe("persona-report.json");
+  const resultBefore=await (await page.request.get(recordPath+"/result")).json();
+  const portrait=page.locator(".character-portrait img");
+  await expect(portrait).toHaveAttribute("src",/neutral\.webp$/);
+  await expect(page.locator(".character-panel select option")).toHaveCount(17);
+  await page.locator(".character-panel select").selectOption("creator");
+  await expect(portrait).toHaveAttribute("src",/creator\.webp$/);
+  await expect(portrait).toHaveJSProperty("naturalWidth",520);
+  await expect(page.getByRole("link",{name:"Download PDF"})).toHaveAttribute("href",/avatar=creator/);
+  const resultAfter=await (await page.request.get(recordPath+"/result")).json();
+  expect(resultAfter).toEqual(resultBefore);
   const pdfPromise=page.waitForEvent("download");
   await page.getByRole("link",{name:"Download PDF"}).click();
   expect((await pdfPromise).suggestedFilename()).toBe("persona-report.pdf");

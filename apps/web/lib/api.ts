@@ -8,6 +8,7 @@ export interface Questions extends Bank {
   facets: Record<string,string>;
 }
 export interface Summary {
+  language?: "en"|"ru"|"kk"; adaptation_sha256?: string|null;
   id: string; instrument: string; version: string; created_at: string; finalized_at: string | null;
   total: number; answered: number; revision: number;
 }
@@ -17,6 +18,7 @@ export interface Scale {
   raw_minimum: number; raw_maximum: number;
 }
 export interface Report {
+  questionnaire_language?:string; adaptation_sha256?:string|null;
   instrument: string; instrument_version: string; scoring_version: string; finalized_at: string;
   domains: Record<string,Scale>; facets: Record<string,Scale>;
   domain_response_counts?: Record<string,number[]>;
@@ -24,6 +26,7 @@ export interface Report {
 }
 export interface Profile { username: string | null; ai_enabled: boolean; research_enabled: boolean; research_withdrawal: boolean }
 export interface Notes {
+  turns?: {intent:string;focus:string[];locale:string; observations: {text:string;evidence:string[]}[];questions:string[]}[];
   observations: {text: string; evidence: string[]}[];
   questions: string[];
 }

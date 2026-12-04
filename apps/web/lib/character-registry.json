@@ -1,0 +1,104 @@
+[
+  {
+    "id": "neutral",
+    "name": "Neutral",
+    "portrait": "/assets/characters/portraits/neutral.webp",
+    "full_body": "/assets/characters/full-body/neutral.webp"
+  },
+  {
+    "id": "strategist",
+    "name": "Strategist",
+    "portrait": "/assets/characters/portraits/strategist.webp",
+    "full_body": "/assets/characters/full-body/strategist.webp"
+  },
+  {
+    "id": "investigator",
+    "name": "Investigator",
+    "portrait": "/assets/characters/portraits/investigator.webp",
+    "full_body": "/assets/characters/full-body/investigator.webp"
+  },
+  {
+    "id": "architect",
+    "name": "Architect",
+    "portrait": "/assets/characters/portraits/architect.webp",
+    "full_body": "/assets/characters/full-body/architect.webp"
+  },
+  {
+    "id": "innovator",
+    "name": "Innovator",
+    "portrait": "/assets/characters/portraits/innovator.webp",
+    "full_body": "/assets/characters/full-body/innovator.webp"
+  },
+  {
+    "id": "visionary",
+    "name": "Visionary",
+    "portrait": "/assets/characters/portraits/visionary.webp",
+    "full_body": "/assets/characters/full-body/visionary.webp"
+  },
+  {
+    "id": "explorer",
+    "name": "Explorer",
+    "portrait": "/assets/characters/portraits/explorer.webp",
+    "full_body": "/assets/characters/full-body/explorer.webp"
+  },
+  {
+    "id": "creator",
+    "name": "Creator",
+    "portrait": "/assets/characters/portraits/creator.webp",
+    "full_body": "/assets/characters/full-body/creator.webp"
+  },
+  {
+    "id": "observer",
+    "name": "Observer",
+    "portrait": "/assets/characters/portraits/observer.webp",
+    "full_body": "/assets/characters/full-body/observer.webp"
+  },
+  {
+    "id": "organizer",
+    "name": "Organizer",
+    "portrait": "/assets/characters/portraits/organizer.webp",
+    "full_body": "/assets/characters/full-body/organizer.webp"
+  },
+  {
+    "id": "guardian",
+    "name": "Guardian",
+    "portrait": "/assets/characters/portraits/guardian.webp",
+    "full_body": "/assets/characters/full-body/guardian.webp"
+  },
+  {
+    "id": "builder",
+    "name": "Builder",
+    "portrait": "/assets/characters/portraits/builder.webp",
+    "full_body": "/assets/characters/full-body/builder.webp"
+  },
+  {
+    "id": "coordinator",
+    "name": "Coordinator",
+    "portrait": "/assets/characters/portraits/coordinator.webp",
+    "full_body": "/assets/characters/full-body/coordinator.webp"
+  },
+  {
+    "id": "connector",
+    "name": "Connector",
+    "portrait": "/assets/characters/portraits/connector.webp",
+    "full_body": "/assets/characters/full-body/connector.webp"
+  },
+  {
+    "id": "diplomat",
+    "name": "Diplomat",
+    "portrait": "/assets/characters/portraits/diplomat.webp",
+    "full_body": "/assets/characters/full-body/diplomat.webp"
+  },
+  {
+    "id": "performer",
+    "name": "Performer",
+    "portrait": "/assets/characters/portraits/performer.webp",
+    "full_body": "/assets/characters/full-body/performer.webp"
+  },
+  {
+    "id": "adventurer",
+    "name": "Adventurer",
+    "portrait": "/assets/characters/portraits/adventurer.webp",
+    "full_body": "/assets/characters/full-body/adventurer.webp"
+  }
+]
