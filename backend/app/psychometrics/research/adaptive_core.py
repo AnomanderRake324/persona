@@ -35,7 +35,7 @@ class Pool:
     def utility(self, strategy, candidates, weights):
         if strategy == "fisher":
             mean = float(weights @ GRID)
-            j = int(np.abs(GRID - mean).argmin())
+            j = int(np.abs(GRID - mean).argmin(axis=0))
             return self.info[candidates, j]
         probabilities = np.einsum("j,ijc->ic", weights, self.p[candidates])
         return (
