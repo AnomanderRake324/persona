@@ -1,0 +1,13 @@
+name: Documentation improvement
+description: Suggest a correction or improvement to the documentation.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use synthetic examples and omit credentials, personal reports, and participant data.
+  - type: textarea
+    id: details
+    attributes:
+      label: Page or section, issue, and proposed improvement
+      description: Include a link or section heading and any evidence needed to verify the correction.
+    validations:
+      required: true

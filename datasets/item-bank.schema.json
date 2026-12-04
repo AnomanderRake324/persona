@@ -1,0 +1,168 @@
+{
+  "$defs": {
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration_status": {
+          "const": "unavailable",
+          "title": "Calibration Status",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            -1,
+            1
+          ],
+          "title": "Direction",
+          "type": "integer"
+        },
+        "domain": {
+          "enum": [
+            "O",
+            "C",
+            "E",
+            "A",
+            "N"
+          ],
+          "title": "Domain",
+          "type": "string"
+        },
+        "facet": {
+          "title": "Facet",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^neo(120|300)-[NEOAC][1-6]-[0-9]{2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "language": {
+          "const": "en",
+          "title": "Language",
+          "type": "string"
+        },
+        "translation_status": {
+          "const": "original",
+          "title": "Translation Status",
+          "type": "string"
+        },
+        "wording": {
+          "minLength": 1,
+          "title": "Wording",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "wording",
+        "language",
+        "domain",
+        "facet",
+        "direction",
+        "translation_status",
+        "calibration_status"
+      ],
+      "title": "Item",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "facets": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Facets",
+      "type": "object"
+    },
+    "framework": {
+      "const": "big-five",
+      "title": "Framework",
+      "type": "string"
+    },
+    "instrument": {
+      "pattern": "^ipip-neo-(120|300)$",
+      "title": "Instrument",
+      "type": "string"
+    },
+    "items": {
+      "items": {
+        "$ref": "#/$defs/Item"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "license": {
+      "const": "public-domain",
+      "title": "License",
+      "type": "string"
+    },
+    "missing_policy": {
+      "const": "complete-only-v1",
+      "title": "Missing Policy",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "order": {
+      "const": "persona-domain-interleave-v1",
+      "title": "Order",
+      "type": "string"
+    },
+    "response_scale": {
+      "maxItems": 5,
+      "minItems": 5,
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "title": "Response Scale",
+      "type": "array"
+    },
+    "source": {
+      "title": "Source",
+      "type": "string"
+    },
+    "source_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Source Sha256",
+      "type": "string"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Version",
+      "type": "string"
+    }
+  },
+  "required": [
+    "instrument",
+    "version",
+    "name",
+    "framework",
+    "source",
+    "source_sha256",
+    "license",
+    "response_scale",
+    "missing_policy",
+    "order",
+    "facets",
+    "items"
+  ],
+  "title": "Instrument",
+  "type": "object"
+}

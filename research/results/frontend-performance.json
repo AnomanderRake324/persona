@@ -1,0 +1,82 @@
+{
+  "desktop": {
+    "medians": {
+      "instrumentVisibleMs": 594,
+      "ttfbMs": 22,
+      "lcpMs": 188,
+      "domContentLoadedMs": 165
+    },
+    "measures": [
+      {
+        "instrumentVisibleMs": 1036.0519,
+        "ttfbMs": 552.2999999523163,
+        "lcpMs": 752,
+        "domContentLoadedMs": 796.7000000476837
+      },
+      {
+        "instrumentVisibleMs": 475.9867999999997,
+        "ttfbMs": 61.39999985694885,
+        "lcpMs": 188,
+        "domContentLoadedMs": 92.69999980926514
+      },
+      {
+        "instrumentVisibleMs": 589.8868000000002,
+        "ttfbMs": 19.200000047683716,
+        "lcpMs": 172,
+        "domContentLoadedMs": 55.5
+      },
+      {
+        "instrumentVisibleMs": 594.3861000000006,
+        "ttfbMs": 21.899999856948853,
+        "lcpMs": 184,
+        "domContentLoadedMs": 164.69999980926514
+      },
+      {
+        "instrumentVisibleMs": 610.6390999999994,
+        "ttfbMs": 21.90000009536743,
+        "lcpMs": 200,
+        "domContentLoadedMs": 186.70000004768372
+      }
+    ]
+  },
+  "mobile": {
+    "medians": {
+      "instrumentVisibleMs": 502,
+      "ttfbMs": 17,
+      "lcpMs": 168,
+      "domContentLoadedMs": 68
+    },
+    "measures": [
+      {
+        "instrumentVisibleMs": 501.6297999999997,
+        "ttfbMs": 27.59999990463257,
+        "lcpMs": 168,
+        "domContentLoadedMs": 68.19999980926514
+      },
+      {
+        "instrumentVisibleMs": 524.1278000000002,
+        "ttfbMs": 15.100000143051147,
+        "lcpMs": 140,
+        "domContentLoadedMs": 131.40000009536743
+      },
+      {
+        "instrumentVisibleMs": 555.639000000001,
+        "ttfbMs": 22.90000009536743,
+        "lcpMs": 184,
+        "domContentLoadedMs": 164.29999995231628
+      },
+      {
+        "instrumentVisibleMs": 469.1214,
+        "ttfbMs": 17.200000047683716,
+        "lcpMs": 172,
+        "domContentLoadedMs": 57.59999990463257
+      },
+      {
+        "instrumentVisibleMs": 442.7633000000005,
+        "ttfbMs": 16.59999990463257,
+        "lcpMs": 148,
+        "domContentLoadedMs": 52.40000009536743
+      }
+    ]
+  }
+}

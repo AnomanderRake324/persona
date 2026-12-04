@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 378" role="img">
+  <title>Big Five domain structure, with six facets per domain</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="m0 0 8 4-8 4z" fill="#635184"/></marker></defs>
+  <rect width="1120" height="378" rx="14" fill="#F6F3EE"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="36" y="46" fill="#635184" font-size="16" font-weight="700" text-anchor="start" letter-spacing="2">BIG FIVE MEASUREMENT STRUCTURE</text>
+    <polygon points="560.0,178.5 590.9,201.0 579.1,237.3 540.9,237.3 529.1,201.0" fill="none" stroke="#CFC4D9" stroke-width="1.5"/><polygon points="560.0,146.0 621.8,190.9 598.2,263.6 521.8,263.6 498.2,190.9" fill="none" stroke="#CFC4D9" stroke-width="1.5"/><polygon points="560.0,113.5 652.7,180.9 617.3,289.9 502.7,289.9 467.3,180.9" fill="none" stroke="#CFC4D9" stroke-width="1.5"/><polygon points="560.0,81.0 683.6,170.8 636.4,316.2 483.6,316.2 436.4,170.8" fill="none" stroke="#CFC4D9" stroke-width="1.5"/>
+    <path d="M560 211L560 81" stroke="#CFC4D9"/><path d="M560 211L683.6373471183699 170.82779073125684" stroke="#CFC4D9"/><path d="M560 211L636.4120827980215 316.17220926874313" stroke="#CFC4D9"/><path d="M560 211L483.5879172019785 316.1722092687432" stroke="#CFC4D9"/><path d="M560 211L436.36265288163 170.82779073125687" stroke="#CFC4D9"/>
+    <polygon points="560.0,105.7 626.8,189.3 612.0,282.5 501.9,290.9 505.6,193.3" fill="#CEBEE1" fill-opacity=".75" stroke="#635184" stroke-width="2.5"/>
+    <text x="560" y="69" fill="#2A2634" font-size="24" font-weight="700" text-anchor="middle">Openness</text><text x="706" y="179" fill="#2A2634" font-size="24" font-weight="700" text-anchor="start">Conscientiousness</text><text x="673" y="333" fill="#2A2634" font-size="24" font-weight="700" text-anchor="start">Extraversion</text><text x="446" y="333" fill="#2A2634" font-size="24" font-weight="700" text-anchor="end">Agreeableness</text><text x="414" y="179" fill="#2A2634" font-size="24" font-weight="700" text-anchor="end">Neuroticism</text>
+    <text x="1080" y="355" fill="#61596B" font-size="17" font-weight="400" text-anchor="end">Six facets per domain · illustrative shape</text>
+  </g>
+</svg>

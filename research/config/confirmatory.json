@@ -1,0 +1,8 @@
+{
+  "protocol": "persona-opt-in-v1",
+  "instrument": "ipip-neo-120",
+  "version": "1.0.0",
+  "track": "confirmatory",
+  "bootstrap_draws": 1000,
+  "seed": 719
+}

@@ -1,0 +1,13 @@
+name: Translation review
+description: Review provisional Russian or Kazakh questionnaire wording.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use synthetic examples and omit credentials, personal reports, and participant data.
+  - type: textarea
+    id: details
+    attributes:
+      label: Language, form version, item ID, and proposed wording
+      description: Explain the wording issue and how the proposal preserves the source meaning and scoring key.
+    validations:
+      required: true

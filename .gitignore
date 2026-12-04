@@ -1,0 +1,25 @@
+.env
+.venv/
+node_modules/
+.next/
+coverage/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+__pycache__/
+*.py[cod]
+*.db*
+*.tsbuildinfo
+playwright-report/
+test-results/
+research/runs/
+backend/research-private/
+
+# External research source downloads
+IPIP120-prefix.dat
+IPIP-NEO-ItemKey.xls
+DAT120.doc
+
+DAT300.doc
+IPIP300-prefix.dat

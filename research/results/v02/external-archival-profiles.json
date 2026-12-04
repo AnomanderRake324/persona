@@ -1,0 +1,32 @@
+{
+  "source_sha256": "4455b2d5bc289a16eee42a9136eba21e422e131a5dffbb4cac3a40dcd85845f3",
+  "provenance": "separate original English 300-item archival administration",
+  "participant_disjointness": "unknown",
+  "common_items": 119,
+  "complete_primary_fit": 2442,
+  "complete_replication_fit": 1051,
+  "complete_replication_evaluation": 861,
+  "models": {
+    "continuous_gaussian": {
+      "components_frozen_on_primary_validation": 1,
+      "cross_administration_held_out_log_likelihood": -4.7291413907683175,
+      "local_refit_held_out_log_likelihood": -4.6921071005238515,
+      "partition_adjusted_rand": null,
+      "ambiguous_share": 1.0
+    },
+    "gmm": {
+      "components_frozen_on_primary_validation": 5,
+      "cross_administration_held_out_log_likelihood": -4.686404082728913,
+      "local_refit_held_out_log_likelihood": -4.646657936910919,
+      "partition_adjusted_rand": 0.3352103397681186,
+      "ambiguous_share": 0.627177700348432
+    },
+    "latent_profile": {
+      "components_frozen_on_primary_validation": 6,
+      "cross_administration_held_out_log_likelihood": -4.721630154182629,
+      "local_refit_held_out_log_likelihood": -4.695330959338552,
+      "partition_adjusted_rand": 0.5374662647438238,
+      "ambiguous_share": 0.5493612078977933
+    }
+  }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" role="img">
+  <title>Two independent paths for adaptive benchmark research</title>
+  <defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="m0 0 8 4-8 4z" fill="#635184"/></marker></defs>
+  <rect width="1120" height="310" rx="14" fill="#F6F3EE"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="36" y="46" fill="#635184" font-size="16" font-weight="700" text-anchor="start" letter-spacing="2">RESEARCH DESIGN</text>
+    <rect x="36" y="70" width="300" height="85" rx="10" fill="#EDE7F3" stroke="#CFC4D9"/><text x="55" y="102" fill="#2A2634" font-size="23" font-weight="700" text-anchor="start">Seeded simulation</text><text x="55" y="129" fill="#61596B" font-size="18" font-weight="400" text-anchor="start">Generate traits and responses</text>
+    <rect x="409" y="70" width="298" height="85" rx="10" fill="#FBF9F5" stroke="#CFC4D9"/><text x="428" y="102" fill="#2A2634" font-size="23" font-weight="700" text-anchor="start">Paired replay</text><text x="428" y="129" fill="#61596B" font-size="18" font-weight="400" text-anchor="start">Compare fixed and CAT strategies</text>
+    <rect x="780" y="70" width="304" height="85" rx="10" fill="#FBF9F5" stroke="#CFC4D9"/><text x="799" y="102" fill="#2A2634" font-size="23" font-weight="700" text-anchor="start">Synthetic error</text><text x="799" y="129" fill="#61596B" font-size="18" font-weight="400" text-anchor="start">Reference: generating traits</text>
+    <path d="M348 112L392 112" fill="none" stroke="#635184" stroke-width="2" marker-end="url(#arrow)"/><path d="M719 112L763 112" fill="none" stroke="#635184" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="36" y="176" width="300" height="85" rx="10" fill="#EDE7F3" stroke="#CFC4D9"/><text x="55" y="208" fill="#2A2634" font-size="23" font-weight="700" text-anchor="start">Archival calibration</text><text x="55" y="235" fill="#61596B" font-size="18" font-weight="400" text-anchor="start">Fit GRMs on a frozen partition</text>
+    <rect x="409" y="176" width="298" height="85" rx="10" fill="#FBF9F5" stroke="#CFC4D9"/><text x="428" y="208" fill="#2A2634" font-size="23" font-weight="700" text-anchor="start">Held-out replay</text><text x="428" y="235" fill="#61596B" font-size="18" font-weight="400" text-anchor="start">Compare on held-out rows</text>
+    <rect x="780" y="176" width="304" height="85" rx="10" fill="#FBF9F5" stroke="#CFC4D9"/><text x="799" y="208" fill="#2A2634" font-size="23" font-weight="700" text-anchor="start">Archival agreement</text><text x="799" y="235" fill="#61596B" font-size="18" font-weight="400" text-anchor="start">Reference: full-bank EAP</text>
+    <path d="M348 218L392 218" fill="none" stroke="#635184" stroke-width="2" marker-end="url(#arrow)"/><path d="M719 218L763 218" fill="none" stroke="#635184" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="36" y="288" fill="#61596B" font-size="18" font-weight="400" text-anchor="start">Published outputs contain aggregate metrics and model parameters.</text>
+  </g>
+</svg>
