@@ -40,3 +40,9 @@
 | P30 Quality and performance | PARTIAL | Backend, frontend, PostgreSQL, browser and asset checks ran. Local desktop, tablet and mobile measurements and screenshots were captured. Real provider, deployment and field interaction metrics remain unavailable. |
 | P31 Research package | PARTIAL | Manuscript outline, sources, preregistered local splits, scripts and aggregate figures. Prospective confirmatory results and independent replication require external data. |
 | P32 Release engineering | PARTIAL | Local source and evidence archives accompany the review candidate. Public deployment and production scientific gates remain closed. |
+
+## Open-source handoff
+
+The current engineering milestone is complete. Further scientific development is open to collaboration with psychologists and psychometric researchers.
+
+The handoff adds repository presentation, a synthetic product gallery, contributor guidance, and an experimental v0.2.0 release package. Independent validity, live AI provider behavior, and public deployment remain separate [release decisions](docs/RELEASE-GATES.md). See the [handoff verification](docs/VERIFICATION-V02.md#repository-handoff-verification).

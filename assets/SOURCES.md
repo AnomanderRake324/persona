@@ -12,3 +12,5 @@ The canonical roster and scene construction live in scripts/editorial_illustrati
 | [Quaternius modular characters](https://quaternius.com/packs/ultimatemodularcharacters.html) and [Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) | Reviewed during the earlier 3D exploration. No pack files ship. |
 
 Character names describe visual roles. Reports open with the neutral choice. Question pages use neutral layouts. Character artwork has no role in scoring.
+
+The repository presentation assets, synthetic browser captures, and scientific figures are documented in [the repository artwork guide](github/README.md).

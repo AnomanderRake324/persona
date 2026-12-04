@@ -20,3 +20,7 @@ Use HTTPS for any remote origin. Enable encrypted storage for PostgreSQL and res
 See docs/DEPLOYMENT-V02.md for readiness, edge controls and backup recovery. See docs/RELEASE-GATES.md for outstanding production verification.
 
 Report suspected security problems privately to the operator of your deployment. Include relevant versions and observable behavior. Omit private responses, credentials and session values.
+
+## Private vulnerability reports
+
+Use [GitHub private vulnerability reporting](https://github.com/Smrbruh/persona/security/advisories/new) for repository vulnerabilities. Include the affected release or commit, reproducible steps using synthetic data, and the observed impact. For operational incidents in a deployment you use, contact its operator privately.

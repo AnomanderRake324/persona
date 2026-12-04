@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.2.0 review candidate
+## 0.2.0 research milestone
+
+See the [v0.2.0 release notes](docs/RELEASE-NOTES-V0.2.0.md) for installation, verification, and scientific limitations.
 
 - Added archival five-domain GRM work with a scoped 23-item Openness model, 20-seed adaptive comparisons, and exploratory hierarchical and profile analyses.
 - Added a Research Lab for instrument provenance, parameter curves, synthetic replay and recorded benchmark artifacts.

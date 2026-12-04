@@ -1,0 +1,13 @@
+name: Software defect
+description: Report a reproducible problem with the application.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use synthetic examples and omit credentials, personal reports, and participant data.
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps to reproduce, expected behavior, actual behavior, and version or commit
+      description: Use synthetic inputs. Include environment and the smallest reproducible example.
+    validations:
+      required: true

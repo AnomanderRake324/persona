@@ -1,0 +1,13 @@
+name: Psychometric methodology
+description: Discuss scoring, measurement, calibration, or research findings.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use synthetic examples and omit credentials, personal reports, and participant data.
+  - type: textarea
+    id: details
+    attributes:
+      label: Measurement question, instrument version, and evidence
+      description: Describe the estimand, data provenance, and limitations. Share aggregate evidence only.
+    validations:
+      required: true

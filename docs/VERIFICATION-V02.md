@@ -88,3 +88,12 @@ The backend workload uses a disposable PostgreSQL database and the in-process Fa
 Result and history each used two SELECT statements per request at both versions. v0.2 adds an owner-scoped DELETE to clear persisted AI spending reservations during profile deletion. Local throughput decreased in the final run. These single-host observations include variation from workstation and database conditions. See the raw records in research/results and research/results/v02.
 
 Gitleaks reported zero findings on local Git history. No live DeepSeek latency or costs were measured. Docker daemon execution and image scanning remain open.
+
+## Repository handoff verification
+
+The presentation branch preserves the engineering history at `9cb3f61` and GitHub’s original README commit. The application, instruments, calibration artifacts, and existing CI workflow are unchanged from the engineering baseline.
+
+- A fresh local run passed 46 pytest cases, with the PostgreSQL integration case skipped because no test database was configured for this run. Ruff, formatting, mypy, ESLint, TypeScript checking, the production build, two Vitest tests, 12 Chromium Playwright tests, and Compose syntax passed. Earlier PostgreSQL integration and restore results are documented above.
+- The original banks, provisional overlays and 120 existing asset manifest entries were verified. Chromium captured the publication gallery on a disposable SQLite database with synthetic answers and AI disabled. All three pages of the generated English PDF were rendered and inspected. Its expected report and facet headings were present in extracted text.
+- Local Markdown links and image references, light and dark README previews, screen widths, and the Citation File Format schema were checked. The research charts were regenerated from the tracked aggregate results.
+- Gitleaks 8.30.1 reported no findings on the baseline Git history. The publication review also checked paths for case-level data, private reports, databases, local environment files, logs, build outputs, and temporary tunnels. The tests and Compose use documented developer fixtures. The publication archive was generated from Git-tracked source.

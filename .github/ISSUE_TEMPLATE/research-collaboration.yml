@@ -1,0 +1,13 @@
+name: Research collaboration
+description: Propose a scientific or research software collaboration.
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Use synthetic examples and omit credentials, personal reports, and participant data.
+  - type: textarea
+    id: details
+    attributes:
+      label: Research question, proposed approach, and contribution
+      description: Describe the planned outputs and ethical or data-access requirements using public-safe detail.
+    validations:
+      required: true
