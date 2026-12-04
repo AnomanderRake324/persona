@@ -1,8 +1,9 @@
 from decimal import Decimal
 
 import pytest
-from app.ai import AiRequest, DeepSeek, Narrative, scores_for
 from pydantic import ValidationError
+
+from app.ai import AiRequest, DeepSeek, Narrative, scores_for
 
 
 def test_structured_boundary_does_not_accept_free_text_or_injected_focus():

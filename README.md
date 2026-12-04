@@ -1,5 +1,5 @@
 # PERSONA
-A local review release for transparent Big Five self-assessment and experimental psychometrics. PERSONA uses public-domain English IPIP-NEO-120 and IPIP-NEO-300 forms. It provides private guest and account workflows, scoring, a report with 30 facets, and PDF and JSON export. The product runs with external AI disabled.
+PERSONA v0.2.0 is a local review candidate for private Big Five self-assessment and experimental psychometrics. It uses public-domain English IPIP-NEO-120 and IPIP-NEO-300 forms and includes provisional Russian and Kazakh drafts for both. Assessments work without external AI. Reports offer 30 facets, versioned cross-trait observations, user-selected editorial artwork, and PDF and JSON export.
 
 ## Start locally
 Requirements are Python 3.11–3.14, uv, and Node 24 with npm. Install uv with `python -m pip install uv` if needed. Run the following in two terminals from the repository root.
@@ -8,7 +8,7 @@ Requirements are Python 3.11–3.14, uv, and Node 24 with npm. Install uv with `
 
 ```powershell
 cd backend
-uv sync --locked
+uv sync --locked --python 3.11
 uv run alembic upgrade head
 uv run uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-log --log-config ../infrastructure/logging.json
 ```
@@ -31,7 +31,7 @@ docker compose config --quiet
 docker compose up --build
 ```
 
-Open `http://localhost:3000`. Stop with `docker compose down` to preserve the database volume. Compose binds the web application to loopback. See SECURITY.md for a remote environment and secret handling. Plain shell startup reads process environment variables. Compose reads the root .env file.
+Open `http://localhost:3000`. Stop with `docker compose down` to preserve the database volume. Compose binds the web application to loopback. See the deployment instructions and SECURITY.md for remote prerequisites. Plain shell startup reads process environment variables. Compose reads the root .env file.
 
 ## Verification
 Run from the repository root.
@@ -57,10 +57,10 @@ npm run test:e2e
 Set TEST_POSTGRES_URL before pytest to exercise migrations and concurrency on a separate disposable PostgreSQL database. Tests use synthetic answers. See the verification record for executed results and environment limits.
 
 ## Optional features
-- [DeepSeek configuration and consent design](docs/AI.md)
+- [DeepSeek configuration and consent design](docs/AI-V02.md)
 - [Research participation and withdrawal protocol](docs/RESEARCH_PROTOCOL.md)
-- [Offline research reproducibility](docs/REPRODUCIBILITY.md)
-- [Language availability](docs/LOCALIZATION.md)
+- [Offline research reproducibility](docs/REPRODUCIBILITY-V02.md)
+- [Language availability](docs/TRANSLATION-REVIEW-V02.md)
 
 For a reviewed opt-in research environment, provision a separate database, configure PERSONA_RESEARCH_DATABASE_URL, and run `uv run alembic -c research-alembic.ini upgrade head` from backend. Set PERSONA_RESEARCH_ENABLED=true to accept new contributions. Existing participants can withdraw while intake is disabled if the separate database stays configured.
 
@@ -69,7 +69,7 @@ For a reviewed opt-in research environment, provision a separate database, confi
 - [Architecture](docs/ARCHITECTURE.md) and [API](docs/API.md)
 - [Scientific methodology](docs/METHODOLOGY.md) and [instrument registry](docs/INSTRUMENTS.md)
 - [Security](SECURITY.md) and [licensing](docs/ATTRIBUTION.md)
-- [Phase status](PROGRESS.md), [roadmap](ROADMAP.md), and [manuscript outline](docs/MANUSCRIPT.md)
-- [Verification and measurements](docs/VERIFICATION.md)
+- [Phase status](PROGRESS.md), [roadmap](ROADMAP.md), and [manuscript outline](docs/MANUSCRIPT-V02.md)
+- [Verification and measurements](docs/VERIFICATION-V02.md)
 
-The research CAT is disabled in the application. Population norms, individual uncertainty bounds, clinical interpretation and consequential decisions are outside the released product.
+The Research Lab is available at /lab. It shows the original instruments, research curves, recorded benchmarks and explicitly synthetic adaptive replays. Production adaptive testing remains disabled. The scores describe response-scale position. See [independent release gates](docs/RELEASE-GATES.md), [deployment and recovery](docs/DEPLOYMENT-V02.md) and [asset provenance](assets/SOURCES.md).

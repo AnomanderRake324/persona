@@ -3,6 +3,7 @@ from decimal import Decimal
 
 import httpx
 import pytest
+
 from app.ai import DeepSeek, ProviderError
 
 

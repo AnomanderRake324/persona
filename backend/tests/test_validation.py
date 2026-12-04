@@ -1,9 +1,9 @@
 import numpy as np
 import pandas as pd
 import pytest
-from app.psychometrics.instrument import registry
 from scipy.special import expit
 
+from app.psychometrics.instrument import registry
 from research.validation import efa, gaussian_cfa, ingest, invariance, item_dif
 
 

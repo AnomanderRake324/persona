@@ -3,15 +3,15 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from fastapi import HTTPException
+from sqlalchemy import create_engine
+from sqlalchemy.orm import Session
+
 from app.ai_budget import BudgetUsage, reserve_budget
 from app.config import Settings
 from app.lab import SimulationRequest, get_curves, run_simulation
 from app.psychometrics.adaptations import adaptation_for
 from app.psychometrics.instrument import registry
-from fastapi import HTTPException
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session
-
 from research.empirical import partitions
 
 

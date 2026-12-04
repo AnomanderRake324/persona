@@ -85,7 +85,7 @@ def run(kind, csv, output):
     candidates = None
     if kind == "empirical":
         _bank, frames, split, _ = read_input(csv)
-        items = sum((read_calibration(RESULTS / f"grm-{d}.json", csv) for d in "OCEAN"), [])
+        items = [item for domain in "OCEAN" for item in read_calibration(RESULTS / f"grm-{domain}.json", csv)]
         pool = Pool(items)
         x = np.column_stack([frames[item.id][split["held_out"]] for item in pool.items])
         candidates = x[np.isfinite(x).all(axis=1)].astype(int)

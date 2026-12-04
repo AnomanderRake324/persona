@@ -78,7 +78,13 @@ def run(workers, workload, count):
         return "/assessments/" + key
 
     def finish(client, path):
-        request(client, "PUT", path + "/answers", 200, json={"revision": 0, "answers": answers})
+        request(
+            client,
+            "PUT",
+            path + "/answers",
+            200,
+            json={"revision": 0, "answers": answers},
+        )
         request(client, "POST", path + "/finalize", 200)
 
     client = TestClient(app, headers={"Origin": settings.origin})

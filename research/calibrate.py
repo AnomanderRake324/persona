@@ -32,7 +32,8 @@ def main():
         Calibration(args.artifact_version, args.provenance, flow["dataset_sha256"], tuple(items))
     )
     args.out.with_suffix(".fit.json").write_text(
-        json.dumps({"optimizer": optimizer, "flow": flow}, indent=2) + "\n", encoding="utf-8"
+        json.dumps({"optimizer": optimizer, "flow": flow}, indent=2) + "\n",
+        encoding="utf-8",
     )
     if not optimizer["converged"]:
         raise SystemExit("Optimizer did not converge. Diagnostics saved; no calibration artifact written.")

@@ -6,6 +6,11 @@ flowchart LR
   API --> DB[(PostgreSQL or local SQLite)]
   API --> Scorer[Deterministic IPIP scorer]
   Banks[Hashed public-domain item banks] --> Scorer
+  Overlays[Versioned draft language overlays] --> API
+  Art[Original 2D vectors and WebP] --> Browser
+  Art --> PDF
+  Aggregates[Versioned research aggregates] --> Lab[Research Lab]
+  Lab --> Browser
   Scorer --> Report[Immutable result snapshot]
   Report --> DB
   Report --> PDF[ReportLab PDF and JSON export]

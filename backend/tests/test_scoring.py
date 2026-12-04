@@ -4,10 +4,11 @@ import sys
 from pathlib import Path
 
 import pytest
-from app.psychometrics.instrument import Instrument, registry
-from app.psychometrics.scoring import keyed, score
 from hypothesis import given, settings
 from hypothesis import strategies as st
+
+from app.psychometrics.instrument import Instrument, registry
+from app.psychometrics.scoring import keyed, score
 
 BANK = registry()[("ipip-neo-120", "1.0.0")][0]
 

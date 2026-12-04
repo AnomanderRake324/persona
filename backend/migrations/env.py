@@ -1,4 +1,5 @@
 from alembic import context
+
 from app.ai_storage import SavedNarrative
 from app.config import Settings
 from app.database import connect

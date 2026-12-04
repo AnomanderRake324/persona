@@ -28,7 +28,7 @@ def parse(path: Path, count: int) -> dict:
     items = []
     facets = {}
     for code, block in zip(blocks[1::2], blocks[2::2], strict=True):
-        title = clean(re.split(r"<(?:table|/tr)\b", block, maxsplit=1, flags=re.I)[0])
+        title = clean(re.split(r"<(?:table|/tr)\b", block, maxsplit=1, flags=re.IGNORECASE)[0])
         facets[code] = re.split(r"\s*\(", title, maxsplit=1)[0].strip().title()
         direction = None
         position = 0
@@ -36,7 +36,7 @@ def parse(path: Path, count: int) -> dict:
             r"<tr\b[^>]*>\s*<td\b[^>]*>((?:(?!<td\b).)*?)</td>\s*"
             r"<td\b[^>]*>((?:(?!<td\b).)*?)</td>\s*</tr>",
             block,
-            re.I | re.S,
+            re.IGNORECASE | re.DOTALL,
         )
         for key, wording in rows:
             key, wording = clean(key), clean(wording)
@@ -67,7 +67,13 @@ def parse(path: Path, count: int) -> dict:
     if len({i["wording"] for i in items}) != count:
         raise ValueError("Duplicate item wording")
     # Rotate domains within facet number, then repeat for the next item per facet.
-    items.sort(key=lambda item: (item["id"][-2:], item["facet"][1], DOMAINS.index(item["domain"])))
+    items.sort(
+        key=lambda item: (
+            item["id"][-2:],
+            item["facet"][1],
+            DOMAINS.index(item["domain"]),
+        )
+    )
     return {
         "instrument": f"ipip-neo-{count}",
         "version": "1.0.0",

@@ -149,7 +149,11 @@ def invariance(groups):
                 else None,
             }
         )
-    return {"estimator": "gaussian-approximation", "fits": fits, "nested_comparisons": comparisons}
+    return {
+        "estimator": "gaussian-approximation",
+        "fits": fits,
+        "nested_comparisons": comparisons,
+    }
 
 
 def item_dif(y, rest, group):
@@ -258,7 +262,9 @@ def analyze(path, config, retest_path=None):
                 tested = [row for row in result["dif"].values() if row[field] is not None]
                 if tested:
                     for row, p in zip(
-                        tested, multipletests([row[field] for row in tested], method="fdr_bh")[1], strict=True
+                        tested,
+                        multipletests([row[field] for row in tested], method="fdr_bh")[1],
+                        strict=True,
                     ):
                         row[field + "_bh_within_domain"] = float(p)
         report["scales"][d] = result
